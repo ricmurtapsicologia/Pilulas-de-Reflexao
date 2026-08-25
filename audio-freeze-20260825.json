@@ -1,0 +1,19 @@
+{
+  "frozen_at": "2026-08-25",
+  "reason": "Congelamento anterior à padronização Sono em Dia / Ampulheta N2",
+  "legacy_mp3": [
+    {"path":"PODCAST 000 REGISTRO DE PENSAMENTOS DISFUNCIONAIS.mp3","sha":"d7ce9376a03abd37cc292344bf95db752567020f","size":877346},
+    {"path":"PODCAST 001 OUVIR NO FINAL DE DOMINGO.mp3","sha":"d7c2392505ec758b39a1e840edb8fd968dd903c0","size":2351255},
+    {"path":"PODCAST 002 LIDANDO COM PENSAMENTOS DE CONTROLE.mp3","sha":"fb996075166fce42296aff57275eb47883970829","size":2908897},
+    {"path":"PODCAST 003 LIDANDO COM FOMO.mp3","sha":"da2fb5073e36c6ae97cb53a5f3670316b982b750","size":3076907},
+    {"path":"PODCAST 004 LIDANDO COM O TÉDIO.mp3","sha":"af49de8d87e9c484421e2784af396ecdf65293f4","size":2658156},
+    {"path":"PODCAST 005 SUPERANDO INSEGURANÇA.mp3","sha":"0c303bc085990a48af5066572ff561219911a1f0","size":1921695},
+    {"path":"PODCAST 006 FINJA ATÉ SER VERDADE.mp3","sha":"6c728515e19131d50ff7856c213b6848e27192bc","size":3391703},
+    {"path":"PODCAST 007 MEDITAÇÃO GUIADA.mp3","sha":"aba778b4fc1f45647e5cb01f3a58cca371045656","size":2707710}
+  ],
+  "official_v3_scripts": [
+    {"path":"content/audio/scripts/pr-001-pr-005.md","sha":"6144e46edca0317290c11250496c0960e30f4225"},
+    {"path":"content/audio/scripts/pr-006-pr-010.md","sha":"3a57b208cbb53821182a37f4474c364ad1b2778b"}
+  ],
+  "target": "10 episódios oficiais PR-001 a PR-010 no padrão Sono em Dia / Ampulheta N2"
+}
