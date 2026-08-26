@@ -37,7 +37,11 @@ jobs:
           files=sorted(Path('audio/n2').glob('pr-*.mp3'))
           assert [p.stem for p in files]==expected
           catalog=json.loads(Path('data/pilulas.json').read_text(encoding='utf-8'))
-          assert all('audioUrl' not in item for item in catalog)
+          catalog_items=catalog.get('items',[])
+          assert isinstance(catalog_items,list)
+          assert all('audioUrl' not in item for item in catalog_items if isinstance(item,dict))
+          public_audio_ids=[item['id'] for item in catalog_items if isinstance(item,dict) and item.get('id') in m['items']]
+          assert sorted(public_audio_ids)==expected
           print('Catálogo validado: exatamente 10 áudios públicos, PR-001 a PR-010.')
           PY
       - name: Persistir catalogo limpo
