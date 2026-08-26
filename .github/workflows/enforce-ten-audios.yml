@@ -1,0 +1,54 @@
+name: Garantir 10 audios oficiais
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/pilulas.json'
+      - 'data/audio-v3.json'
+      - 'scripts/enforce_ten_official_audios.py'
+      - '.github/workflows/enforce-ten-audios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pilulas-ten-official-audios
+  cancel-in-progress: true
+
+jobs:
+  enforce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Remover referencias legadas do catalogo publico
+        run: python scripts/enforce_ten_official_audios.py
+      - name: Validar 10 MP3 N2
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path('data/audio-v3.json').read_text(encoding='utf-8'))
+          expected=[f'pr-{i:03d}' for i in range(1,11)]
+          assert sorted(m['items'])==expected
+          files=sorted(Path('audio/n2').glob('pr-*.mp3'))
+          assert [p.stem for p in files]==expected
+          catalog=json.loads(Path('data/pilulas.json').read_text(encoding='utf-8'))
+          assert all('audioUrl' not in item for item in catalog)
+          print('Catálogo validado: exatamente 10 áudios públicos, PR-001 a PR-010.')
+          PY
+      - name: Persistir catalogo limpo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pilulas.json
+          if git diff --cached --quiet; then
+            echo "Catálogo já está correto"
+            exit 0
+          fi
+          git commit -m "fix: expor somente as 10 Pilulas oficiais N2"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
