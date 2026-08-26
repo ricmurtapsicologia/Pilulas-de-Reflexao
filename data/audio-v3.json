@@ -1,7 +1,88 @@
 {
-  "version": "3.0.0",
-  "provider": "openai",
-  "model": "gpt-4o-mini-tts",
-  "voice": "cedar",
-  "items": {}
+  "version": "n2-20260825",
+  "provider": "edge-tts",
+  "voice": "pt-BR-AntonioNeural",
+  "profile": "Padrão Sonoro Clínico Richelmy Murta — Sono em Dia / Ampulheta N2",
+  "items": {
+    "pr-001": {
+      "url": "./audio/n2/pr-001.mp3?v=n2-20260825",
+      "duration": "2.4 min",
+      "duration_seconds": 141.3,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-002": {
+      "url": "./audio/n2/pr-002.mp3?v=n2-20260825",
+      "duration": "2.6 min",
+      "duration_seconds": 157.2,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-003": {
+      "url": "./audio/n2/pr-003.mp3?v=n2-20260825",
+      "duration": "2.5 min",
+      "duration_seconds": 148.7,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-004": {
+      "url": "./audio/n2/pr-004.mp3?v=n2-20260825",
+      "duration": "2.3 min",
+      "duration_seconds": 140.7,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-005": {
+      "url": "./audio/n2/pr-005.mp3?v=n2-20260825",
+      "duration": "2.4 min",
+      "duration_seconds": 142.8,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-006": {
+      "url": "./audio/n2/pr-006.mp3?v=n2-20260825",
+      "duration": "2.6 min",
+      "duration_seconds": 153.2,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-007": {
+      "url": "./audio/n2/pr-007.mp3?v=n2-20260825",
+      "duration": "2.3 min",
+      "duration_seconds": 140.6,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-008": {
+      "url": "./audio/n2/pr-008.mp3?v=n2-20260825",
+      "duration": "2.3 min",
+      "duration_seconds": 140.2,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-009": {
+      "url": "./audio/n2/pr-009.mp3?v=n2-20260825",
+      "duration": "2.3 min",
+      "duration_seconds": 135.1,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    },
+    "pr-010": {
+      "url": "./audio/n2/pr-010.mp3?v=n2-20260825",
+      "duration": "2.3 min",
+      "duration_seconds": 136.3,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "Sono em Dia / Ampulheta N2",
+      "version": "n2-20260825"
+    }
+  }
 }
