@@ -14,8 +14,14 @@ expected=[f'pr-{i:03d}' for i in range(1,11)]
 if sorted(items)!=expected:
     raise SystemExit(f'Manifesto precisa conter exatamente PR-001..PR-010; encontrado {sorted(items)}')
 
+catalog_items=catalog.get('items',[])
+if not isinstance(catalog_items,list):
+    raise SystemExit('data/pilulas.json não contém uma lista válida em items')
+
 changed=0
-for item in catalog:
+for item in catalog_items:
+    if not isinstance(item,dict):
+        continue
     if 'audioUrl' in item:
         item.pop('audioUrl',None)
         changed+=1
