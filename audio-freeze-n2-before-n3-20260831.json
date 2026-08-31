@@ -1,0 +1,9 @@
+{
+  "frozen_at": "2026-08-31",
+  "baseline_version": "n2-20260825",
+  "audio_path": "audio/n2/",
+  "manifest": "data/audio-v3.json",
+  "track_count": 10,
+  "voice": "pt-BR-AntonioNeural",
+  "rollback": "audio/n2 e data/audio-v3.json permanecem preservados. O workflow N2 não reage mais a push e não pode substituir o runtime N3 automaticamente."
+}
