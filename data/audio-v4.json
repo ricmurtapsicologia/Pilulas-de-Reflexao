@@ -3,6 +3,7 @@
   "provider": "edge-tts",
   "voice": "pt-BR-AntonioNeural",
   "profile": "N3-C Natural — Pílulas",
+  "pronunciation_dictionary": true,
   "items": {
     "pr-001": {
       "url": "./audio/n3/pr-001.mp3?v=n3-20260831",

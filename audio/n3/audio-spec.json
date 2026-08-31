@@ -2,6 +2,7 @@
   "version": "n3-20260831",
   "voice": "pt-BR-AntonioNeural",
   "profile": "N3-C Natural",
+  "pronunciation_dictionary": true,
   "ambient_audio": false,
   "explicit_pause_policy": "[pausa curta]=520ms; [pausa]=950ms",
   "prosody": "semantic-intent + respiratory-units + deterministic-content-jitter",
@@ -18,6 +19,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "instruction",
@@ -34,6 +36,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "question",
@@ -49,6 +52,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "instruction",
@@ -64,6 +68,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "instruction",
@@ -80,6 +85,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "instruction",
@@ -96,6 +102,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "instruction",
@@ -111,6 +118,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "reflective"
@@ -125,6 +133,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "instruction",
@@ -141,6 +150,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "instruction",
@@ -157,6 +167,7 @@
       "voice": "pt-BR-AntonioNeural",
       "profile": "N3-C Natural",
       "version": "n3-20260831",
+      "pronunciation_dictionary": true,
       "intents": [
         "explain",
         "instruction",
