@@ -13,9 +13,14 @@ SOFT={'mas','porém','porem','contudo','entretanto','porque','quando','enquanto'
 INSTR=('observe','imagine','pense','perceba','note','considere','guarde','experimente','faça','faca','tente')
 REFL=('talvez','por enquanto','agora','às vezes','as vezes','vale lembrar','repare','uma possibilidade','isso pode')
 CONC=('em resumo','para concluir','por fim','em síntese','em sintese','o ponto principal','leve com você','leve com voce')
+PRON={r'\bTCC-I\b':'T C C I',r'\bTCC\b':'T C C',r'\bRPD\b':'R P D',r'\bPSP\b':'P S P',r'\bATS\b':'A T S',r'\bCBMMG\b':'C B M M G',r'\bOMS\b':'O M S',r'\bACT\b':'A C T'}
 
 def norm(t):return re.sub(r'\s+',' ',t or '').strip()
 def tok(t):return re.findall(r'[\wÀ-ÿ]+',t.lower(),flags=re.UNICODE)
+def speakable(t):
+ out=t
+ for pat,repl in PRON.items():out=re.sub(pat,repl,out,flags=re.I)
+ return norm(out)
 def stable(t,lo,hi,s):
  h=hashlib.sha256((s+'|'+norm(t)).encode()).digest();u=int.from_bytes(h[:4],'big')/0xffffffff;return lo+int(round(u*(hi-lo)))
 def intent(t):
@@ -73,7 +78,7 @@ async def synth(text,rate,pitch,path,sem):
  async with sem:
   for attempt in range(1,4):
    try:
-    c=edge_tts.Communicate(text=text,voice=VOICE,rate=rate,pitch=pitch,volume='+0%');await asyncio.wait_for(c.save(str(path)),timeout=55);return
+    c=edge_tts.Communicate(text=speakable(text),voice=VOICE,rate=rate,pitch=pitch,volume='+0%');await asyncio.wait_for(c.save(str(path)),timeout=55);return
    except Exception:
     if attempt==3:raise
     await asyncio.sleep(.9*attempt)
@@ -92,12 +97,12 @@ async def render(item,sem):
  if a.dBFS!=float('-inf'):a=a.apply_gain(TARGET-a.dBFS)
  if a.max_dBFS>-1.2:a=a.apply_gain(-1.2-a.max_dBFS)
  OUT.mkdir(parents=True,exist_ok=True);target=OUT/f'{aid}.mp3';a.export(target,format='mp3',bitrate='128k',parameters=['-ac','1','-ar','44100']);seconds=round(len(a)/1000,1)
- return {'id':aid,'title':item['title'],'url':f'./audio/n3/{aid}.mp3?v={VERSION}','duration':f'{round(seconds/60,1)} min','duration_seconds':seconds,'voice':VOICE,'profile':'N3-C Natural','version':VERSION,'intents':sorted(set(intents))}
+ return {'id':aid,'title':item['title'],'url':f'./audio/n3/{aid}.mp3?v={VERSION}','duration':f'{round(seconds/60,1)} min','duration_seconds':seconds,'voice':VOICE,'profile':'N3-C Natural','version':VERSION,'pronunciation_dictionary':True,'intents':sorted(set(intents))}
 async def main():
  OUT.mkdir(parents=True,exist_ok=True);TMP.mkdir(parents=True,exist_ok=True);items=extract_scripts();sem=asyncio.Semaphore(4);rows=[]
  for item in items:rows.append(await render(item,sem))
- manifest={'version':VERSION,'provider':'edge-tts','voice':VOICE,'profile':'N3-C Natural — Pílulas','items':{r['id']:{k:r[k] for k in ('url','duration','duration_seconds','voice','profile','version')} for r in rows}}
- MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');SPEC.write_text(json.dumps({'version':VERSION,'voice':VOICE,'profile':'N3-C Natural','ambient_audio':False,'explicit_pause_policy':'[pausa curta]=520ms; [pausa]=950ms','prosody':'semantic-intent + respiratory-units + deterministic-content-jitter','target_dbfs':TARGET,'peak_ceiling_dbfs':-1.2,'format':'MP3 128 kbps, mono, 44.1 kHz','tracks':rows},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ manifest={'version':VERSION,'provider':'edge-tts','voice':VOICE,'profile':'N3-C Natural — Pílulas','pronunciation_dictionary':True,'items':{r['id']:{k:r[k] for k in ('url','duration','duration_seconds','voice','profile','version')} for r in rows}}
+ MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');SPEC.write_text(json.dumps({'version':VERSION,'voice':VOICE,'profile':'N3-C Natural','pronunciation_dictionary':True,'ambient_audio':False,'explicit_pause_policy':'[pausa curta]=520ms; [pausa]=950ms','prosody':'semantic-intent + respiratory-units + deterministic-content-jitter','target_dbfs':TARGET,'peak_ceiling_dbfs':-1.2,'format':'MP3 128 kbps, mono, 44.1 kHz','tracks':rows},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  if sorted(p.stem for p in OUT.glob('pr-*.mp3'))!=[f'pr-{i:03d}' for i in range(1,11)]:raise RuntimeError('Arquivos N3 finais inválidos')
  shutil.rmtree(TMP,ignore_errors=True);print('Concluído: 10/10 Pílulas N3-C.')
 if __name__=='__main__':asyncio.run(main())
