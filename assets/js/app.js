@@ -34,7 +34,7 @@
       const [catalogResponse, extraResponse, audioResponse] = await Promise.all([
         fetch('./data/pilulas.json?v=3.0.0', { cache: 'no-store' }),
         fetch('./data/pilulas-v3-extra.json?v=3.0.0', { cache: 'no-store' }),
-        fetch('./data/audio-v3.json?v=3.0.0', { cache: 'no-store' })
+        fetch('./data/audio-v4.json?v=4.0.0', { cache: 'no-store' })
       ]);
       if (!catalogResponse.ok) throw new Error(`Falha ao carregar catálogo: ${catalogResponse.status}`);
       state.data = await catalogResponse.json();
@@ -47,7 +47,7 @@
           ...item,
           ...extra,
           audioUrl: audioV3?.url || item.audioUrl || null,
-          audioVersion: audioV3 ? 'v3' : (item.audioUrl ? 'legado' : null),
+          audioVersion: audioV3 ? 'n3' : (item.audioUrl ? 'legado' : null),
           audioDuration: audioV3?.duration || item.duration
         };
       });
@@ -209,7 +209,7 @@
     const practice = item.practice ? `<section class="practice-box"><div class="box-label">Experimente agora</div><h3>${escapeHTML(item.practice.title)}</h3><div class="practice-steps">${(item.practice.steps || []).map((step) => `<div class="practice-step">${escapeHTML(step)}</div>`).join('')}</div></section>` : '';
     const example = item.example ? `<aside class="example-box"><div class="box-label">Exemplo cotidiano</div><p>${escapeHTML(item.example)}</p></aside>` : '';
     const takeaway = item.takeaway ? `<aside class="takeaway-box"><div class="box-label">Leve com você</div><p>${escapeHTML(item.takeaway)}</p></aside>` : '';
-    const audioButton = item.audioUrl ? `<button class="primary-button" type="button" id="dialog-play">▶ Ouvir áudio</button><p class="audio-note">${item.audioVersion === 'v3' ? 'Narração V3 masterizada.' : 'Áudio original preservado enquanto a nova masterização é validada.'}</p>` : '';
+    const audioButton = item.audioUrl ? `<button class="primary-button" type="button" id="dialog-play">▶ Ouvir áudio</button><p class="audio-note">${item.audioVersion === 'n3' ? 'Narração N3 Natural masterizada.' : 'Áudio original preservado enquanto a nova masterização é validada.'}</p>` : '';
     const next = relatedItem(item);
     els.dialogContent.innerHTML = `<div class="section-kicker">${escapeHTML(trackName(item.track))}</div><h2 class="dialog-title">${escapeHTML(item.title)}</h2>
       <div class="dialog-meta">${escapeHTML(item.audioDuration || item.duration || '')} · ${escapeHTML(item.skill || '')}</div>

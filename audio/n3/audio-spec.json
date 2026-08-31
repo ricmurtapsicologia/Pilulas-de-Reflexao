@@ -1,0 +1,168 @@
+{
+  "version": "n3-20260831",
+  "voice": "pt-BR-AntonioNeural",
+  "profile": "N3-C Natural",
+  "ambient_audio": false,
+  "explicit_pause_policy": "[pausa curta]=520ms; [pausa]=950ms",
+  "prosody": "semantic-intent + respiratory-units + deterministic-content-jitter",
+  "target_dbfs": -18.0,
+  "peak_ceiling_dbfs": -1.2,
+  "format": "MP3 128 kbps, mono, 44.1 kHz",
+  "tracks": [
+    {
+      "id": "pr-001",
+      "title": "Pensamento não é fato",
+      "url": "./audio/n3/pr-001.mp3?v=n3-20260831",
+      "duration": "2.8 min",
+      "duration_seconds": 165.7,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "instruction",
+        "question",
+        "reflective"
+      ]
+    },
+    {
+      "id": "pr-002",
+      "title": "Registro de pensamentos na prática",
+      "url": "./audio/n3/pr-002.mp3?v=n3-20260831",
+      "duration": "3.1 min",
+      "duration_seconds": 185.5,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "question",
+        "reflective"
+      ]
+    },
+    {
+      "id": "pr-003",
+      "title": "Quando um pensamento não vai embora",
+      "url": "./audio/n3/pr-003.mp3?v=n3-20260831",
+      "duration": "2.9 min",
+      "duration_seconds": 171.6,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "instruction",
+        "question"
+      ]
+    },
+    {
+      "id": "pr-004",
+      "title": "Ruminação: quando pensar deixa de ajudar",
+      "url": "./audio/n3/pr-004.mp3?v=n3-20260831",
+      "duration": "2.7 min",
+      "duration_seconds": 164.2,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "instruction",
+        "question",
+        "reflective"
+      ]
+    },
+    {
+      "id": "pr-005",
+      "title": "Quando não existe certeza suficiente",
+      "url": "./audio/n3/pr-005.mp3?v=n3-20260831",
+      "duration": "2.8 min",
+      "duration_seconds": 165.8,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "instruction",
+        "question",
+        "reflective"
+      ]
+    },
+    {
+      "id": "pr-006",
+      "title": "Ansiedade: o corpo em alerta",
+      "url": "./audio/n3/pr-006.mp3?v=n3-20260831",
+      "duration": "2.9 min",
+      "duration_seconds": 173.5,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "instruction",
+        "question"
+      ]
+    },
+    {
+      "id": "pr-007",
+      "title": "Quando a tristeza pede espaço",
+      "url": "./audio/n3/pr-007.mp3?v=n3-20260831",
+      "duration": "2.7 min",
+      "duration_seconds": 164.7,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "reflective"
+      ]
+    },
+    {
+      "id": "pr-008",
+      "title": "Antes da irritação explodir",
+      "url": "./audio/n3/pr-008.mp3?v=n3-20260831",
+      "duration": "2.7 min",
+      "duration_seconds": 160.0,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "instruction",
+        "question",
+        "reflective"
+      ]
+    },
+    {
+      "id": "pr-009",
+      "title": "Insegurança não precisa decidir por você",
+      "url": "./audio/n3/pr-009.mp3?v=n3-20260831",
+      "duration": "2.6 min",
+      "duration_seconds": 155.2,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "instruction",
+        "question",
+        "reflective"
+      ]
+    },
+    {
+      "id": "pr-010",
+      "title": "Aja antes de se sentir totalmente pronto",
+      "url": "./audio/n3/pr-010.mp3?v=n3-20260831",
+      "duration": "2.6 min",
+      "duration_seconds": 158.7,
+      "voice": "pt-BR-AntonioNeural",
+      "profile": "N3-C Natural",
+      "version": "n3-20260831",
+      "intents": [
+        "explain",
+        "instruction",
+        "question",
+        "reflective"
+      ]
+    }
+  ]
+}
