@@ -1,0 +1,50 @@
+{
+  "pensamentos": {
+    "source": "https://www.pexels.com/photo/open-notebook-with-pen-in-natural-light-36598333/",
+    "license": "https://www.pexels.com/license/",
+    "alt": "Caderno aberto e caneta em luz natural",
+    "id": 36598333,
+    "dimensions": "960x640 and 480x320",
+    "local": "assets/photos/pensamentos.webp"
+  },
+  "emocoes": {
+    "source": "https://www.pexels.com/photo/sandy-beach-and-ocean-at-dusk-19643203/",
+    "license": "https://www.pexels.com/license/",
+    "alt": "Ondas suaves sob luz dourada",
+    "id": 19643203,
+    "dimensions": "960x640 and 480x320",
+    "local": "assets/photos/emocoes.webp"
+  },
+  "acao": {
+    "source": "https://www.pexels.com/photo/serene-pine-forest-path-with-sunlight-31541151/",
+    "license": "https://www.pexels.com/license/",
+    "alt": "Trilha arborizada iluminada",
+    "id": 31541151,
+    "dimensions": "960x640 and 480x320",
+    "local": "assets/photos/acao.webp"
+  },
+  "regulacao": {
+    "source": "https://www.pexels.com/photo/pier-on-lake-at-dawn-25245099/",
+    "license": "https://www.pexels.com/license/",
+    "alt": "Lago ao amanhecer com píer",
+    "id": 25245099,
+    "dimensions": "960x640 and 480x320",
+    "local": "assets/photos/regulacao.webp"
+  },
+  "autoconhecimento": {
+    "source": "https://www.pexels.com/photo/plants-next-to-window-19812779/",
+    "license": "https://www.pexels.com/license/",
+    "alt": "Mudas verdes junto à janela",
+    "id": 19812779,
+    "dimensions": "960x640 and 480x320",
+    "local": "assets/photos/autoconhecimento.webp"
+  },
+  "cotidiano": {
+    "source": "https://www.pexels.com/photo/flat-lay-photography-of-two-cups-of-coffee-1058920/",
+    "license": "https://www.pexels.com/license/",
+    "alt": "Duas xícaras em mesa de madeira",
+    "id": 1058920,
+    "dimensions": "960x640 and 480x320",
+    "local": "assets/photos/cotidiano.webp"
+  }
+}
