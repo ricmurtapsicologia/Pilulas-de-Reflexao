@@ -42,6 +42,7 @@ try{
   assert.equal(external.length,0,'External resource requests must not occur.');assert.deepEqual(errors,[]);
   await context.close();
  }
+ console.log('PILULAS_BROWSER_RESULTS '+JSON.stringify(results));
  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}); const page=await context.newPage();
  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  await page.goto(base.href);await page.locator('.pill-card').first().waitFor();
@@ -62,8 +63,9 @@ try{
  await page.waitForFunction(()=>document.querySelector('#global-audio').readyState>=1&&Number.isFinite(document.querySelector('#global-audio').duration));
  await page.locator('#speed').selectOption('1.5');
  assert.equal(await page.locator('#global-audio').evaluate(el=>el.playbackRate),1.5);
+ await page.waitForFunction(()=>{const a=document.querySelector('#global-audio');return a.readyState>=2&&a.seekable.length>0&&a.seekable.end(0)>10;},null,{timeout:15000});
  await page.locator('#forward-10').click();
- assert((await page.locator('#global-audio').evaluate(el=>el.currentTime))>0);
+ await page.waitForFunction(()=>{const a=document.querySelector('#global-audio');return !a.seeking&&a.currentTime>5;},null,{timeout:15000});
  if(!(await page.locator('#global-audio').evaluate(el=>el.paused)))await page.locator('#play-pause').click();
  await page.evaluate(()=>localStorage.setItem('unrelated-test','preserve'));
  page.once('dialog',d=>d.accept());await page.locator('#clear-history').click();
