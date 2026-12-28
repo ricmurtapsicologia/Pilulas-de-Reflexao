@@ -1,61 +1,28 @@
-name: Pílulas v4 — render N3 candidato
+name: Pílulas v4 — validação candidata
 on:
   push:
     branches: [deoa/pilulas-v4-editorial]
-    paths:
-      - 'content/audio/roteiros-n3-v4.json'
-      - 'scripts/generate_audio_n3_incremental.py'
-      - '.github/workflows/pilulas-v4-render-candidate.yml'
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: pilulas-v4-audio-candidate
-  cancel-in-progress: false
+  group: pilulas-v4-validation-candidate
+  cancel-in-progress: true
 jobs:
-  render:
-    if: github.ref == 'refs/heads/deoa/pilulas-v4-editorial'
-    runs-on: ubuntu-latest
-    timeout-minutes: 55
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: deoa/pilulas-v4-editorial
-          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: Instalar ferramentas sem API paga
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
-          python -m pip install edge-tts==7.4.3 pydub==0.25.1
-      - name: Gerar somente MP3 faltantes do candidato
-        id: render
-        run: python -u scripts/generate_audio_n3_incremental.py content/audio/roteiros-n3-v4.json --checkpoints "$RUNNER_TEMP/n3-checkpoints" --system-ca /etc/ssl/certs/ca-certificates.crt
-      - name: Gates técnicos após render
-        if: success()
-        run: |
-          python scripts/validate.py
-          npm run validate
-          python scripts/validate_n3_release.py --require-complete
-      - name: Persistir candidatos e checkpoint, nunca main
-        if: always() && steps.render.outcome != 'skipped'
-        run: |
-          test "$GITHUB_REF" = 'refs/heads/deoa/pilulas-v4-editorial'
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/n3 data/audio-v4.json
-          if git diff --cached --quiet; then echo "Sem alterações"; exit 0; fi
-          git commit -m "build: persistir masters N3 candidatos verificados"
-          git push origin HEAD:refs/heads/deoa/pilulas-v4-editorial
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: python scripts/validate_n3_release.py --require-complete
   ui:
     if: github.ref == 'refs/heads/deoa/pilulas-v4-editorial'
     permissions:
       contents: read
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
