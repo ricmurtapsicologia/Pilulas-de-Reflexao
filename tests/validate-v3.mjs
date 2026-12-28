@@ -8,7 +8,7 @@ const ok = (message) => console.log(`OK: ${message}`);
 
 const catalog = JSON.parse(await readFile('data/pilulas.json', 'utf8'));
 const extra = JSON.parse(await readFile('data/pilulas-v3-extra.json', 'utf8'));
-const audio = JSON.parse(await readFile('data/audio-v4.json', 'utf8'));
+const audio = JSON.parse(await readFile('data/audio-v5-feminina.json', 'utf8'));
 const index = await readFile('index.html', 'utf8');
 
 if ((catalog.items || []).length !== 40) fail('catálogo precisa conter 40 pílulas'); else ok('40 pílulas no catálogo');
@@ -39,16 +39,21 @@ for(const id of ids){
 }
 ok('40 referências de roteiro/transcrição verificadas');
 
+if(Object.keys(audio.items||{}).length!==40)fail('manifesto feminino deve conter exatamente 40 áudios');
+for(const id of ids)if(!audio.items?.[id])fail(id+': áudio feminino ausente');
 for (const [id, item] of Object.entries(audio.items || {})) {
+  if ((item.voice||audio.voice)!=='pt-BR-FranciscaNeural')fail(id+': voz feminina divergente');
+  if (!(item.profile||audio.profile||'').startsWith('N3-F'))fail(id+': perfil N3-F ausente');
+  if(!Number.isFinite(Number(item.duration_seconds))||Number(item.duration_seconds)<=0)fail(id+': duração inválida');
   if (!ids.has(id)) fail(`${id}: áudio fora do catálogo`);
-  if (!item.url?.startsWith('./audio/n3/')) fail(`${id}: URL N3 inválida`);
+  if (item.url?.split('?')[0]!==('./audio/n3f/'+id+'.mp3')) fail(`${id}: URL feminina N3-F inválida`);
   if (item.url) {
     try { await access(item.url.replace(/^\.\//, '').split('?')[0]); } catch { fail(`${id}: manifesto aponta para arquivo inexistente`); }
   }
 }
 ok('manifesto de áudio sem links fictícios');
 
-for (const required of ['./assets/css/v3.css?v=4.1.1','./assets/js/app.js?v=4.1.1']) if (!index.includes(required)) fail(`index não referencia ${required}`);
+for (const required of ['./assets/css/v3.css?v=4.1.2','./assets/js/app.js?v=4.1.2']) if (!index.includes(required)) fail(`index não referencia ${required}`);
 ok('assets com cache busting');
 
 if(index.includes('ric-analytics.js'))fail('analytics externo detectado');

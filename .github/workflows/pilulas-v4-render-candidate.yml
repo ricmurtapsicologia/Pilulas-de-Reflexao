@@ -1,25 +1,55 @@
-name: Pílulas v4 — validação candidata
+name: Pílulas v4.1.2 — voz feminina e regressão
 on:
   push:
     branches: [deoa/pilulas-v4-editorial]
 permissions:
   contents: read
 concurrency:
-  group: pilulas-v4-validation-candidate
-  cancel-in-progress: true
+  group: pilulas-v412-feminina
+  cancel-in-progress: false
 jobs:
-  media:
+  render-feminina:
+    if: github.ref == 'refs/heads/deoa/pilulas-v4-editorial'
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: deoa/pilulas-v4-editorial
+          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-      - run: python scripts/validate_n3_release.py --require-complete
-      - run: python scripts/validate_visual_v411.py
+      - name: Instalar ferramentas sem API paga
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install edge-tts==7.4.3 pydub==0.25.1
+      - name: Renderizar somente narrações femininas faltantes
+        id: render
+        run: python -u scripts/generate_audio_n3f.py --checkpoints "$RUNNER_TEMP/n3f-checkpoints" --system-ca /etc/ssl/certs/ca-certificates.crt --concurrency 4
+      - name: Validar catálogo, mídia masculina, feminina e fotos
+        if: success()
+        run: |
+          python scripts/validate.py
+          python scripts/validate_n3_release.py --require-complete
+          python scripts/validate_n3f_release.py
+          python scripts/validate_visual_v411.py
+      - name: Persistir candidata feminina, sem escrever em main
+        if: always() && steps.render.outcome != 'skipped'
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/deoa/pilulas-v4-editorial'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -e data/audio-v5-feminina.json; then git add data/audio-v5-feminina.json; fi
+          if test -d audio/n3f; then git add audio/n3f; fi
+          if git diff --cached --quiet; then echo "Sem alterações"; exit 0; fi
+          git commit -m "build: persistir narrações femininas N3 validadas"
+          git push origin HEAD:refs/heads/deoa/pilulas-v4-editorial
   ui:
+    needs: render-feminina
     if: github.ref == 'refs/heads/deoa/pilulas-v4-editorial'
     permissions:
       contents: read
@@ -27,6 +57,9 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: deoa/pilulas-v4-editorial
+          fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

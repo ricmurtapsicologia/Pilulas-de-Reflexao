@@ -22,15 +22,15 @@
     "sha256": "8810a15b513070c5f8225a579e6f7f6713c367d6474df6fa33e67c57ea3a2890"
   },
   "pr-003": {
-    "photo_id": 18787171,
-    "source": "https://www.pexels.com/photo/aerial-view-of-a-river-winding-through-a-forest-18787171/",
+    "photo_id": 36111309,
+    "source": "https://www.pexels.com/photo/serene-autumn-leaf-floating-on-still-water-36111309/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Rio sinuoso visto do alto em meio à floresta",
+    "alt": "Folha vermelha flutuando sobre água calma",
     "filename": "pr-003.webp",
     "width": 720,
     "height": 480,
-    "bytes": 88090,
-    "sha256": "787f8093c7a1f5a7f0f8d006064e1673a9b39a45dd86338858aaef514bf363ef"
+    "bytes": 16408,
+    "sha256": "38d5cbade8fce92984ac055546c936bdea6e0adeaf930126988dcac8ad9be4b3"
   },
   "pr-004": {
     "photo_id": 29708123,
@@ -176,26 +176,26 @@
     "sha256": "0e44f3fd0960a2ea504a4dd816ba851367abbac9c244124d8c1345f7c7fc42f8"
   },
   "pr-017": {
-    "photo_id": 28902313,
-    "source": "https://www.pexels.com/photo/serene-autumn-park-with-empty-bench-28902313/",
+    "photo_id": 16113236,
+    "source": "https://www.pexels.com/photo/empty-swing-on-playground-16113236/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Banco de parque vazio entre árvores de outono",
+    "alt": "Balanço vazio suspenso por correntes, em preto e branco",
     "filename": "pr-017.webp",
     "width": 720,
     "height": 480,
-    "bytes": 95870,
-    "sha256": "5ac350f79086f276005681933d3e53503a8a7b93b4c3eaf9f6db2518384220b5"
+    "bytes": 62168,
+    "sha256": "b0b58eda2af04f509001429ba0e98fbe2eb6388bde9abf60781fedd11b8517ec"
   },
   "pr-018": {
-    "photo_id": 10259251,
-    "source": "https://www.pexels.com/photo/cup-of-coffee-on-stack-of-books-by-window-10259251/",
+    "photo_id": 29139473,
+    "source": "https://www.pexels.com/photo/cozy-evening-with-notebook-on-wooden-desk-29139473/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Xícara de café próxima a uma janela",
+    "alt": "Caderno fechado sobre mesa iluminada pela luz dourada do fim do dia",
     "filename": "pr-018.webp",
     "width": 720,
     "height": 480,
-    "bytes": 22208,
-    "sha256": "d50f7ed46f92563d35de08cdd8ab21b5d1241b22469ddfad05f5340e0625c33f"
+    "bytes": 24420,
+    "sha256": "97f4d53ccd85e722721ec8b8b5adffdc5e16a516126ee896711f2881902f0819"
   },
   "pr-019": {
     "photo_id": 14436272,
@@ -209,15 +209,15 @@
     "sha256": "d8b4bfd0faa752f22f0e4b5f81ba1069671f5d56424890ad46899c1661bd52a0"
   },
   "pr-020": {
-    "photo_id": 6023573,
-    "source": "https://www.pexels.com/photo/close-up-shot-of-a-person-moldying-a-clay-6023573/",
+    "photo_id": 923307,
+    "source": "https://www.pexels.com/photo/house-sketch-with-eraser-923307/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Mãos trabalhando uma peça de argila",
+    "alt": "Esboço arquitetônico em desenvolvimento, com marcas de desenho e borracha",
     "filename": "pr-020.webp",
     "width": 720,
     "height": 480,
-    "bytes": 29898,
-    "sha256": "aba03fee55f56762daf3f6701263a0e6fc656890e6f6bad0a36263f533ef38af"
+    "bytes": 50280,
+    "sha256": "930a166561c43a38d94aa33a273cc9377312e8efe62c799f4b89c8ff008cf7c5"
   },
   "pr-021": {
     "photo_id": 16998579,
@@ -319,15 +319,15 @@
     "sha256": "3bf2711c206cfe7f5e8e714295ae95c103ce56027ec9ca3c11edd23bec017d8b"
   },
   "pr-030": {
-    "photo_id": 1038260,
-    "source": "https://www.pexels.com/photo/opened-brown-wooden-gate-1038260/",
+    "photo_id": 13397075,
+    "source": "https://www.pexels.com/photo/a-pathway-with-an-open-wooden-gate-13397075/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Portão de madeira aberto.",
+    "alt": "Portão de madeira aberto que delimita uma passagem no jardim",
     "filename": "pr-030.webp",
     "width": 720,
     "height": 480,
-    "bytes": 77924,
-    "sha256": "11dd07d5f0768cb0d6277c996d1dc7b0851c4c3bcf2ef173d6e40560af387f41"
+    "bytes": 99538,
+    "sha256": "8f8c680b9f02acd6c751182ff674dd7e136dc7fcccb536d2b39967b077c82b3a"
   },
   "pr-031": {
     "photo_id": 18446450,
@@ -374,37 +374,37 @@
     "sha256": "d3acb9b94752570ff2e1b4d8b3b983e17dbf4771f363be4da9af477b4d6027d0"
   },
   "pr-035": {
-    "photo_id": 10902861,
-    "source": "https://www.pexels.com/photo/long-bridge-above-river-on-a-foggy-day-10902861/",
+    "photo_id": 7214824,
+    "source": "https://www.pexels.com/photo/pair-of-ceramic-mugs-arranged-on-white-table-7214824/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Ponte longa sobre rio envolto em neblina.",
+    "alt": "Duas canecas de cerâmica distintas e separadas sobre fundo claro",
     "filename": "pr-035.webp",
     "width": 720,
     "height": 480,
-    "bytes": 4700,
-    "sha256": "97ea283fbcdcf9980a14774b3edeb0e807e66a66c38de3a6cecd8d372e8ae4c5"
+    "bytes": 6846,
+    "sha256": "8dd698dd91b95825aacbdfb953abeeaeb1ad3d77baebc0608fbeeec791d6046d"
   },
   "pr-036": {
-    "photo_id": 5324975,
-    "source": "https://www.pexels.com/photo/colleagues-discussing-details-of-project-on-meeting-5324975/",
+    "photo_id": 18889472,
+    "source": "https://www.pexels.com/photo/box-of-blue-pencils-with-a-standing-out-single-red-pencil-in-the-middle-18889472/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Várias mãos apontam anotações e projetos sobre uma mesa.",
+    "alt": "Um lápis vermelho no meio de muitos lápis azuis",
     "filename": "pr-036.webp",
     "width": 720,
     "height": 480,
-    "bytes": 42750,
-    "sha256": "5810fea12329ddad58414d3ba7372f65a35b58e1ca948f7e30ea60d1ce97c25f"
+    "bytes": 46244,
+    "sha256": "2de8751b865b7e722bcfe15b202dad599bae8c76e9978690a0c4eae335ed080e"
   },
   "pr-037": {
-    "photo_id": 5933736,
-    "source": "https://www.pexels.com/photo/splashing-ocean-waves-washing-sandy-beach-during-tide-5933736/",
+    "photo_id": 14930733,
+    "source": "https://www.pexels.com/photo/clouds-casting-shadow-on-rolling-landscape-14930733/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Ondas do mar avançam e recuam na areia.",
+    "alt": "Faixas de luz e sombra projetadas por nuvens em colinas",
     "filename": "pr-037.webp",
     "width": 720,
     "height": 480,
-    "bytes": 75260,
-    "sha256": "1a6ac74c7a938c5fd355d2d593851ab16d2e3048f015c7e6d42139f178c3ce77"
+    "bytes": 37232,
+    "sha256": "eb0e3e5323b1b17b1a3a5bc6246ca8bcaa653885bd4240a6b3c8a221012b85c4"
   },
   "pr-038": {
     "photo_id": 33626058,

@@ -38,16 +38,17 @@
 
   async function init() {
     try {
-      const [catalogResponse, extraResponse, audioResponse, transcriptResponse] = await Promise.all([
-        fetch('./data/pilulas.json?v=4.1.1', { cache: 'no-store' }),
-        fetch('./data/pilulas-v3-extra.json?v=4.1.1', { cache: 'no-store' }),
-        fetch('./data/audio-v4.json?v=4.1.1', { cache: 'no-store' }),
-        fetch('./data/transcripts.json?v=4.1.1', {cache:'no-store'}).catch(()=>null)
+      const [catalogResponse, extraResponse, femaleResponse, transcriptResponse] = await Promise.all([
+        fetch('./data/pilulas.json?v=4.1.2', { cache: 'no-store' }),
+        fetch('./data/pilulas-v3-extra.json?v=4.1.2', { cache: 'no-store' }),
+        fetch('./data/audio-v5-feminina.json?v=4.1.2', {cache:'no-store'}).catch(()=>null),
+        fetch('./data/transcripts.json?v=4.1.2', {cache:'no-store'}).catch(()=>null)
       ]);
       if (!catalogResponse.ok) throw new Error(`Falha ao carregar catálogo: ${catalogResponse.status}`);
       state.data = await catalogResponse.json();
       const extras = extraResponse.ok ? await extraResponse.json() : { items: {} };
-      const audio = audioResponse.ok ? await audioResponse.json() : { items: {} };
+      const female = femaleResponse?.ok ? await femaleResponse.json().catch(()=>null) : null;
+      const audio = await chooseAudioManifest(state.data.items||[],female);
       const transcripts = transcriptResponse?.ok ? await transcriptResponse.json().catch(()=>({items:{}})) : {items:{}};
       state.items = (state.data.items || []).map((item) => {
         const extra = item.practice && item.takeaway && item.example ? {} : (extras.items?.[item.id] || {});
@@ -77,6 +78,28 @@
     }
   }
 
+  function isCompleteFemaleManifest(items, manifest) {
+    if(!Array.isArray(items)||items.length!==40||!manifest?.items||typeof manifest.items!=="object"||Array.isArray(manifest.items))return false;
+    const ids=items.map(item=>item.id);
+    if(new Set(ids).size!==40||Object.keys(manifest.items).length!==40)return false;
+    return ids.every(id=>{
+      if(!/^pr-\d{3}$/.test(id))return false;
+      const record=manifest.items[id];
+      if(!record || typeof record.url!=="string" || record.url.split("?")[0]!==("./audio/n3f/"+id+".mp3"))return false;
+      const voice=record.voice||manifest.voice;
+      const profile=record.profile||manifest.profile;
+      return voice==="pt-BR-FranciscaNeural" && typeof profile==="string" && profile.startsWith("N3-F") &&
+        Number.isFinite(Number(record.duration_seconds)) && Number(record.duration_seconds)>0;
+    });
+  }
+  async function chooseAudioManifest(items, female) {
+    if(isCompleteFemaleManifest(items,female))return female;
+    // Never mix narrators by filling individual gaps in a partial new manifest.
+    try {
+      const response=await fetch("./data/audio-v4.json?v=4.1.2",{cache:"no-store"});
+      return response.ok ? await response.json() : {items:{}};
+    }catch{return {items:{}};}
+  }
   function injectExperienceStrip() {
     const hero = $('.hero');
     if (!hero || $('.experience-strip')) return;
@@ -274,7 +297,7 @@
     const frame=document.createElement("div");frame.className="photo-frame";frame.dataset.photoId=item.id;
     const img=document.createElement("img");img.className="pill-photo";img.alt="";img.loading="lazy";img.decoding="async";img.width=720;img.height=405;
     img.addEventListener("error",()=>{img.remove();frame.classList.add("photo-unavailable");});
-    img.src="./assets/photos/"+item.id+".webp?v=4.1.1";frame.append(img);return frame;
+    img.src="./assets/photos/"+item.id+".webp?v=4.1.2";frame.append(img);return frame;
   }
   function renderVisual(visual) {
     return `<section class="visual-block" aria-label="Microvisual: ${escapeAttr(visual.title)}"><h3>${escapeHTML(visual.title)}</h3><div class="visual-flow">${(visual.steps || []).map((step) => `<div class="visual-step">${escapeHTML(step)}</div>`).join('')}</div></section>`;

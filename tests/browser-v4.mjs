@@ -5,14 +5,15 @@ import {readFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {resolve,extname,sep} from 'node:path';
 const items=JSON.parse(await readFile('data/pilulas.json','utf8')).items;
-const audio=JSON.parse(await readFile('data/audio-v4.json','utf8')).items;
+const manifest=JSON.parse(await readFile('data/audio-v5-feminina.json','utf8'));
+const audio=manifest.items;assert.equal(Object.keys(audio).length,40);for(const item of items){const rec=audio[item.id];assert(rec?.url?.split('?')[0]==='./audio/n3f/'+item.id+'.mp3');assert.equal(rec.voice||manifest.voice,'pt-BR-FranciscaNeural');}
 const explicit=process.argv[2]||process.env.PILULAS_URL;
 let base=explicit?new URL(explicit):null;
 if(base&&!['127.0.0.1','localhost'].includes(base.hostname))throw Error('Execute exclusivamente em servidor local.');
 let server;
 // GitHub Pages supports byte ranges; Python's basic fixture does not.
 // Test seek against a loopback fixture with real MP3 and HTTP 206 support.
-const rangeProbe=async()=>{if(!base)return false;try{const r=await fetch(new URL('audio/n3/pr-001.mp3',base),{headers:{Range:'bytes=0-15'}});await r.body?.cancel();return r.status===206;}catch{return false;}};
+const rangeProbe=async()=>{if(!base)return false;try{const r=await fetch(new URL('audio/n3f/pr-001.mp3',base),{headers:{Range:'bytes=0-15'}});await r.body?.cancel();return r.status===206;}catch{return false;}};
 if(!(await rangeProbe())){
  const root=resolve('.');
  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.webp':'image/webp','.svg':'image/svg+xml','.mp3':'audio/mpeg','.png':'image/png','.jpg':'image/jpeg'};
@@ -89,12 +90,13 @@ try{
    await page.waitForFunction(()=>{const x=document.querySelector('#dialog-content .pill-photo');return x&&x.complete&&x.naturalWidth>0;});
    await page.locator('#dialog-close').click();await page.locator('#pill-dialog[open]').waitFor({state:'hidden'});
  }
- const firstAudio=items.find(i=>audio[i.id]?.url);assert(firstAudio,'At least one actual N3 required');
+ const firstAudio=items.find(i=>audio[i.id]?.url);assert(firstAudio,'At least one actual female N3-F required');
  await page.evaluate(slug=>location.hash='pilula='+encodeURIComponent(slug),firstAudio.slug);
  await page.locator('#dialog-play').waitFor();
  assert.equal(await page.locator('.audio-transcript summary').count(),1);
  await page.locator('#dialog-play').click();
  await page.locator('#player.is-visible').waitFor();
+ assert((await page.locator('#global-audio').evaluate(el=>el.src)).includes('/audio/n3f/'+firstAudio.id+'.mp3'),'Player must load actual female path');
  await page.waitForFunction(()=>document.querySelector('#global-audio').readyState>=1&&Number.isFinite(document.querySelector('#global-audio').duration));
  await page.locator('#speed').selectOption('1.5');
  assert.equal(await page.locator('#global-audio').evaluate(el=>el.playbackRate),1.5);
@@ -110,5 +112,5 @@ try{
  console.log('PILULAS_BROWSER_RESULTS '+JSON.stringify(results));
  const violations=results.filter(r=>r.overflow>1||r.bad.length);
  assert.equal(violations.length,0,'Overflow or serious/critical WCAG violations: '+JSON.stringify(violations));
- console.log('PASS: 12 viewport/state combinations, axe, hero and 40 unique photos, keyboard dialog, all 40 deep links, N3 metadata/speed/seek, explicit local privacy.');
+ console.log('PASS: 12 viewport/state combinations, axe, hero and 40 unique photos, keyboard dialog, all 40 deep links, N3-F feminina metadata/speed/seek, explicit local privacy.');
 }finally{await browser?.close();server?.close();}
