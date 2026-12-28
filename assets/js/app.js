@@ -39,10 +39,10 @@
   async function init() {
     try {
       const [catalogResponse, extraResponse, audioResponse, transcriptResponse] = await Promise.all([
-        fetch('./data/pilulas.json?v=4.1.0', { cache: 'no-store' }),
-        fetch('./data/pilulas-v3-extra.json?v=4.1.0', { cache: 'no-store' }),
-        fetch('./data/audio-v4.json?v=4.1.0', { cache: 'no-store' }),
-        fetch('./data/transcripts.json?v=4.1.0', {cache:'no-store'}).catch(()=>null)
+        fetch('./data/pilulas.json?v=4.1.1', { cache: 'no-store' }),
+        fetch('./data/pilulas-v3-extra.json?v=4.1.1', { cache: 'no-store' }),
+        fetch('./data/audio-v4.json?v=4.1.1', { cache: 'no-store' }),
+        fetch('./data/transcripts.json?v=4.1.1', {cache:'no-store'}).catch(()=>null)
       ]);
       if (!catalogResponse.ok) throw new Error(`Falha ao carregar catálogo: ${catalogResponse.status}`);
       state.data = await catalogResponse.json();
@@ -63,7 +63,6 @@
         };
       });
       state.tracks = state.data.tracks || [];
-      injectExperienceStrip();
       renderNeeds();
       renderTracks();
       renderFilters();
@@ -97,6 +96,12 @@
       state.query = normalize(event.target.value.trim());
       renderCatalog();
     });
+    const menu=$("#menu-toggle"),nav=$("#main-nav");
+    function menuOpen(open){if(!menu||!nav)return;menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");nav.classList.toggle("is-open",open);}
+    menu?.addEventListener("click",()=>menuOpen(menu.getAttribute("aria-expanded")!=="true"));
+    nav?.addEventListener("click",event=>{if(event.target.closest("a"))menuOpen(false);});
+    menu?.addEventListener("keydown",event=>{if(event.key==="Escape")menuOpen(false);});
+    nav?.addEventListener("keydown",event=>{if(event.key==="Escape"){menuOpen(false);menu?.focus();}});
     $('#audios')?.addEventListener('click',()=>setAudioOnly(!state.audioOnly));
     $('.footer-shortcuts a[href="#audios"]')?.addEventListener('click',event=>{event.preventDefault();setTrack("all");setAudioOnly(true);$('#biblioteca')?.scrollIntoView({behavior:prefersReducedMotion()?"auto":"smooth"});$('#audios')?.focus({preventScroll:true});});
     $('#dialog-close')?.addEventListener('click', closeDialog);
@@ -124,12 +129,18 @@
     els.audio?.addEventListener('error', () => showToast('Não foi possível reproduzir este áudio.'));
   }
 
+  function themeIcon(key) {
+    const paths={"mente-acelerada":"M4 12h4l2-6 3 12 2-6h5","pensando-demais":"M5 10a7 7 0 1 1 12 5l1 5h-6l-3-3H7l-2-3Z","inseguro":"M12 3 3 7v6c0 5 9 8 9 8s9-3 9-8V7Z M8 12l3 3 5-5","desanimado":"M3 18h18M5 17a7 7 0 0 1 14 0M12 3v3M4 5l2 2M20 5l-2 2","evitando":"M4 12h15m-5-5 5 5-5 5","irritado":"M4 8h16M4 12h16M4 16h16","organizar":"M4 6h16M4 12h16M4 18h10","pausa":"M5 18c11 0 15-8 15-13C10 5 4 11 5 18ZM5 18l9-8"};
+    const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");
+    svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.7");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
+    path.setAttribute("d",paths[key]||"M4 12h16M12 4v16");svg.append(path);return svg;
+  }
   function renderNeeds() {
     if (!els.needs) return;
     els.needs.innerHTML = '';
     (state.data.needs || []).forEach((need) => {
       const button = document.createElement('button');
-      button.className = 'chip'; button.type = 'button'; button.textContent = need.label;
+      button.className = 'chip theme-chip'; button.type = 'button'; const icon=themeIcon(need.id);button.append(icon);const label=document.createElement('span');label.textContent=need.label;button.append(label);const arrow=document.createElement('span');arrow.className='theme-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';button.append(arrow);
       button.setAttribute('aria-pressed', 'false');
       button.addEventListener('click', () => {
         $$('.chip', els.needs).forEach((item) => item.setAttribute('aria-pressed', 'false'));
@@ -147,13 +158,22 @@
     if (!state.items.length) return;
     const now=new Date();const dayIndex=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%state.items.length;
     const ordered = [...state.items.slice(dayIndex), ...state.items.slice(0, dayIndex)];
-    renderRecommendation(ordered.find((item) => !state.completed.has(item.id)) || ordered[0], 'Para hoje');
+    renderRecommendation(ordered.find((item) => !state.completed.has(item.id)) || ordered[0], 'Pílula do dia');
   }
 
   function renderRecommendation(item, eyebrow) {
     if (!els.recommendation || !item) return;
-    els.recommendation.innerHTML = `<div><div class="section-kicker">${escapeHTML(eyebrow)}</div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.takeaway || item.description)}</p></div><button class="secondary-button" type="button" data-open="${escapeAttr(item.id)}">Abrir experiência</button>`;
-    $('[data-open]', els.recommendation)?.addEventListener('click', () => openItem(item.id));
+    els.recommendation.replaceChildren();
+    const photo=makePhoto(item);if(photo){photo.classList.add("recommendation-photo");els.recommendation.append(photo);}
+    const copy=document.createElement("div");copy.className="recommendation-copy";
+    const kicker=document.createElement("span");kicker.className="recommendation-kicker";kicker.textContent=eyebrow;
+    const heading=document.createElement("h3");heading.textContent=item.title;
+    const description=document.createElement("p");description.textContent=item.takeaway||item.description;
+    copy.append(kicker,heading,description);els.recommendation.append(copy);
+    const actions=document.createElement("div");actions.className="recommendation-actions";
+    const open=document.createElement("button");open.type="button";open.className="recommendation-open";open.dataset.open=item.id;open.textContent=item.audioUrl?"Abrir reflexão":"Ler reflexão";open.addEventListener("click",()=>openItem(item.id));actions.append(open);
+    if(item.audioUrl){const play=document.createElement("button");play.type="button";play.className="recommendation-play";play.textContent="▶";play.setAttribute("aria-label","Ouvir reflexão: "+item.title);play.addEventListener("click",()=>playItem(item.id));actions.append(play);const time=document.createElement("span");time.className="recommendation-time";time.textContent=item.audioDuration||item.duration||"";actions.append(time);}
+    els.recommendation.append(actions);
   }
 
   function renderTracks() {
@@ -165,7 +185,7 @@
       const article = document.createElement('article');
       article.className = 'track-card';
       article.innerHTML = `<div><div class="track-meta">${done}/${items.length} práticas concluídas</div><h3>${escapeHTML(track.name)}</h3><p>${escapeHTML(track.description)}</p></div><button type="button" class="ghost-button" data-track="${escapeAttr(track.id)}">Explorar trilha →</button>`;
-      const photo=makePhoto({track:track.id},true);if(photo)article.prepend(photo);
+      const icon=themeIcon({pensamentos:'pensando-demais',emocoes:'inseguro',acao:'evitando',regulacao:'pausa',autoconhecimento:'organizar',cotidiano:'desanimado'}[track.id]);icon.classList.add('track-icon');article.prepend(icon);
       $('[data-track]', article)?.addEventListener('click', () => { setTrack(track.id); $('#biblioteca')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); });
       els.tracks.appendChild(article);
     });
@@ -208,7 +228,7 @@
     }
     items.forEach((item) => {
       const completed = state.completed.has(item.id);
-      const article = document.createElement('article'); article.className = 'pill-card';
+      const article = document.createElement('article'); article.className = 'pill-card';article.dataset.itemId=item.id;
       article.innerHTML = `<div class="pill-top"><span class="pill-tag">${escapeHTML(trackName(item.track))}</span><span class="pill-status">${completed ? '<span class="completed-dot"></span>prática concluída' : escapeHTML(item.audioDuration || item.duration || '')}</span></div>
         <div class="pill-format-row"><span class="format-pill">${item.audioUrl ? 'áudio + leitura' : 'leitura guiada'}</span><span class="format-pill subtle">prática breve</span></div>
         <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.takeaway || item.description)}</p>
@@ -233,14 +253,14 @@
     const audioButton = item.audioUrl ? `<button class="primary-button" type="button" id="dialog-play">▶ ${Number(state.positions[item.id])>0?'Retomar reflexão':'Ouvir reflexão'}</button>` : '';
     const transcript=item.audioUrl && typeof item.audioTranscript==="string" && item.audioTranscript.trim() ? '<details class="audio-transcript"><summary>Ler transcrição do áudio</summary>'+item.audioTranscript.split(/\n\s*\n/).filter(Boolean).map(paragraph=>"<p>"+escapeHTML(paragraph)+"</p>").join("")+"</details>" : "";
     const next = relatedItem(item);
-    els.dialogContent.innerHTML = `<div class="section-kicker">${escapeHTML(trackName(item.track))}</div><h2 class="dialog-title" id="pill-title" tabindex="-1">${escapeHTML(item.title)}</h2>
+    els.dialogContent.innerHTML = `<div class="article-breadcrumb">Pílulas de Reflexão <span aria-hidden="true">›</span> Artigo <span aria-hidden="true">·</span> ${escapeHTML(trackName(item.track))}</div><h2 class="dialog-title" id="pill-title" tabindex="-1">${escapeHTML(item.title)}</h2>
       <div class="dialog-meta">${escapeHTML(item.audioDuration || item.duration || '')} · ${escapeHTML(item.skill || '')}</div>
-      <p class="dialog-lead">${escapeHTML(item.description)}</p>${audioButton}${transcript}${takeaway}${visual}
+      <div class="detail-audio">${audioButton}</div>${transcript}<p class="dialog-lead">${escapeHTML(item.description)}</p>${takeaway}${visual}
       <section class="reading" aria-labelledby="read-${escapeAttr(item.id)}"><h3 id="read-${escapeAttr(item.id)}">Entenda</h3>${reading}</section>
       ${example}${practice}
       <aside class="reflection-box"><h3>Para refletir</h3><p>${escapeHTML(item.reflection || '')}</p></aside>
       <div class="dialog-nav"><button class="complete-button ${completed ? 'is-complete' : ''}" id="complete-item" type="button">${completed ? '✓ Prática concluída' : 'Marcar prática como concluída'}</button>${next ? `<button class="next-pill" type="button" data-next="${escapeAttr(next.id)}">Próxima relacionada →<br><span>${escapeHTML(next.shortTitle || next.title)}</span></button>` : ''}</div>`;
-    const photo=makePhoto(item);if(photo){const lead=$('.dialog-lead',els.dialogContent);lead?.insertAdjacentElement('afterend',photo);}
+    const photo=makePhoto(item);if(photo){const meta=$('.dialog-meta',els.dialogContent);meta?.insertAdjacentElement('afterend',photo);}
     $('#dialog-play', els.dialogContent)?.addEventListener('click', () => playItem(item.id));
     $('#complete-item', els.dialogContent)?.addEventListener('click', () => toggleCompleted(item.id));
     $('[data-next]', els.dialogContent)?.addEventListener('click', () => openItem(next.id));
@@ -249,16 +269,12 @@
     history.replaceState(null, '', `${location.pathname}${location.search}#pilula=${encodeURIComponent(item.slug)}`);
   }
 
-  function makePhoto(item,trackOnly=false){
-    if(!/^[a-z0-9-]+$/.test(item.track||""))return null;
-    const fallback="./assets/photos/"+item.track+".webp";
-    const supplied=typeof item.photo==="string"?item.photo:typeof item.image==="string"?item.image:"";
-    const individual=!trackOnly&&/^(?:\.\/)?assets\/photos\/[a-z0-9-]+\.webp$/i.test(supplied)?"./"+supplied.replace(/^\.\//,""):null;
-    const img=document.createElement("img");img.className="pill-photo";
-    // Decorative editorial photo: no false claim about an individual's appearance.
-    img.alt="";img.loading="lazy";img.decoding="async";img.width=720;img.height=405;
-    img.addEventListener("error",()=>{if(individual&&img.getAttribute("src")!==fallback){img.removeAttribute("srcset");img.src=fallback;}else if(img.hasAttribute("srcset")){img.removeAttribute("srcset");img.src=fallback;}else img.remove();});
-    img.src=individual||fallback;if(!individual){img.srcset="./assets/photos/"+item.track+"-480.webp 480w, "+fallback+" 960w";img.sizes="(max-width: 760px) 92vw, (max-width: 960px) 45vw, 30vw";}return img;
+  function makePhoto(item){
+    if(!/^pr-\d{3}$/.test(item.id||""))return null;
+    const frame=document.createElement("div");frame.className="photo-frame";frame.dataset.photoId=item.id;
+    const img=document.createElement("img");img.className="pill-photo";img.alt="";img.loading="lazy";img.decoding="async";img.width=720;img.height=405;
+    img.addEventListener("error",()=>{img.remove();frame.classList.add("photo-unavailable");});
+    img.src="./assets/photos/"+item.id+".webp?v=4.1.1";frame.append(img);return frame;
   }
   function renderVisual(visual) {
     return `<section class="visual-block" aria-label="Microvisual: ${escapeAttr(visual.title)}"><h3>${escapeHTML(visual.title)}</h3><div class="visual-flow">${(visual.steps || []).map((step) => `<div class="visual-step">${escapeHTML(step)}</div>`).join('')}</div></section>`;

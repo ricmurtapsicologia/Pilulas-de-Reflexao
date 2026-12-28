@@ -16,9 +16,9 @@
   <meta property="og:title" content="Pílulas de Reflexão">
   <meta property="og:description" content="Escute, compreenda e experimente. Pílulas breves para criar espaço entre o que acontece e a forma de responder.">
   <meta property="og:url" content="https://ricmurtapsicologia.github.io/Pilulas-de-Reflexao/">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=4.1.0">
-  <link rel="stylesheet" href="./assets/css/v3.css?v=4.1.0">
-  <script src="./assets/js/app.js?v=4.1.0" defer></script>
+  <link rel="stylesheet" href="./assets/css/styles.css?v=4.1.1">
+  <link rel="stylesheet" href="./assets/css/v3.css?v=4.1.1">
+  <script src="./assets/js/app.js?v=4.1.1" defer></script>
 
 
 </head>
@@ -30,34 +30,27 @@
       <a class="brand" href="./" aria-label="Pílulas de Reflexão — início">
         <span>Richelmy Murta<small>Psicologia Clínica</small></span>
       </a>
-      <nav class="nav-actions" aria-label="Navegação principal">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">☰</button>
+      <nav class="nav-actions" id="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="#inicio">Início</a>
+        <a class="nav-link" href="#agora">Temas</a>
         <a class="nav-link" href="#trilhas">Trilhas</a>
         <a class="nav-link" href="#biblioteca">Biblioteca</a>
         <a class="nav-link" href="#sobre">Sobre</a>
+        <a class="nav-link nav-search" href="#search" aria-label="Buscar pílulas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo">
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
-        <div>
-          <p class="eyebrow">Psicoeducação · reflexão · prática</p>
-          <h1>Uma pausa curta pode abrir espaço para uma resposta diferente.</h1>
-          <p class="hero-copy">Alguns minutos para compreender melhor pensamentos, emoções e comportamentos — sem obrigação de resolver tudo agora.</p>
-          <div class="hero-actions">
-            <a class="primary-button" href="#agora">O que você precisa agora?</a>
-            <a class="secondary-button" href="#recomendacao">Pílula do dia</a>
-            <a class="secondary-button" href="#biblioteca">Explorar biblioteca</a>
-          </div>
+        <picture class="hero-picture"><source media="(max-width: 640px)" srcset="./assets/photos/hero-480.webp"><img src="./assets/photos/hero.webp" width="960" height="540" alt="" fetchpriority="high" decoding="async"></picture>
+        <div class="hero-content">
+          <h1 id="hero-title">Pílulas de Reflexão</h1>
+          <p class="hero-copy">Alguns minutos para compreender melhor o que você sente, pensa e faz.</p>
+          <div class="hero-actions"><a class="primary-button" href="#agora">Encontre sua reflexão <span aria-hidden="true">→</span></a></div>
         </div>
-
-        <aside class="hero-panel" id="agora" aria-labelledby="need-title">
-          <p class="section-kicker">Comece pelo que faz sentido</p>
-          <h2 id="need-title">Como você está chegando aqui?</h2>
-          <p>Escolha uma situação cotidiana. A indicação organiza conteúdos; não faz diagnóstico.</p>
-          <div class="need-grid" id="need-grid" role="group" aria-label="Necessidades atuais"></div>
-        </aside>
       </div>
     </section>
 
@@ -65,14 +58,19 @@
       <div class="shell">
         <div class="section-header">
           <div>
-            <p class="section-kicker">Uma possibilidade de começo</p>
-            <h2 id="recommendation-title">Pílula do dia ou do momento</h2>
-            <p class="section-intro">Você continua livre para escolher qualquer conteúdo da biblioteca.</p>
+            <h2 id="recommendation-title">Pílula do dia</h2>
           </div>
         </div>
         <div class="recommendation-card" id="recommendation-card" aria-live="polite">
           <div><div class="section-kicker">Carregando</div><h3>Preparando uma sugestão…</h3><p>A biblioteca está sendo organizada.</p></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section themes" id="agora" aria-labelledby="need-title">
+      <div class="shell">
+        <div class="section-header"><div><h2 id="need-title">Explore por tema</h2><p class="section-intro">Escolha o que faz sentido agora. A sugestão não é um diagnóstico.</p></div></div>
+        <div class="need-grid" id="need-grid" role="group" aria-label="Necessidades atuais"></div>
       </div>
     </section>
 
@@ -128,7 +126,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><nav class="footer-shortcuts" aria-label="Atalhos das Pílulas"><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span>Início</span></a><a href="#biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span>Biblioteca</span></a><a href="#trilhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 16l5-5 4 3 5-7M17 7h4v4"/></svg><span>Trilhas</span></a><a href="#audios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/></svg><span>Áudios</span></a></nav></footer>
+  <footer class="site-footer"><nav class="footer-shortcuts" aria-label="Atalhos das Pílulas"><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span>Início</span></a><a href="#trilhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 16l5-5 4 3 5-7M17 7h4v4"/></svg><span>Trilhas</span></a><a href="#biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span>Biblioteca</span></a><a href="#audios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/></svg><span>Áudios</span></a></nav><div class="footer-identity">Richelmy Murta | Psicologia Clínica <small>CRP 04/54.383</small></div></footer>
 
   <dialog class="dialog" id="pill-dialog" aria-labelledby="pill-title">
     <div class="dialog-inner"><button class="dialog-close" id="dialog-close" type="button" aria-label="Fechar">×</button><div id="dialog-content"></div></div>

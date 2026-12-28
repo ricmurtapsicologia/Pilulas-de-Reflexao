@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFile, access, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
 const fail = (message) => { console.error(`FAIL: ${message}`); process.exitCode = 1; };
@@ -47,13 +48,19 @@ for (const [id, item] of Object.entries(audio.items || {})) {
 }
 ok('manifesto de áudio sem links fictícios');
 
-for (const required of ['./assets/css/v3.css?v=4.1.0','./assets/js/app.js?v=4.1.0']) if (!index.includes(required)) fail(`index não referencia ${required}`);
+for (const required of ['./assets/css/v3.css?v=4.1.1','./assets/js/app.js?v=4.1.1']) if (!index.includes(required)) fail(`index não referencia ${required}`);
 ok('assets com cache busting');
 
 if(index.includes('ric-analytics.js'))fail('analytics externo detectado');
 if((index.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)||[''])[0].match(/<svg/g)?.length!==4)fail('rodapé precisa conter quatro ícones');
 if(!index.includes('clear-history'))fail('controle de privacidade ausente');
-for(const target of ['#agora','#recomendacao','#biblioteca'])if(!index.includes('href="'+target+'"'))fail('entrada de navegação ausente '+target);
+for(const target of ['agora','recomendacao','biblioteca'])if(!index.includes('id="'+target+'"'))fail('entrada de navegação ausente '+target);
+const hero=index.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0]||'';
+if((hero.match(/class="primary-button"/g)||[]).length!==1||!hero.includes('Encontre sua reflexão')||!hero.includes('Pílulas de Reflexão'))fail('hero fora do mockup');
+const visualHashes=new Set();
+for(const id of ids){try{const buffer=await readFile('assets/photos/'+id+'.webp');if(buffer.length<1024||buffer.toString('ascii',0,4)!=='RIFF'||buffer.toString('ascii',8,12)!=='WEBP')fail(id+': WebP inválido');const hash=createHash('sha256').update(buffer).digest('hex');if(visualHashes.has(hash))fail(id+': imagem duplicada');visualHashes.add(hash);}catch{fail(id+': imagem individual ausente');}}
+for(const name of ['hero.webp','hero-480.webp']){try{const buffer=await readFile('assets/photos/'+name);if(buffer.length<1024||buffer.toString('ascii',8,12)!=='WEBP')fail(name+': WebP inválido');}catch{fail(name+': imagem ausente');}}
+if(visualHashes.size===40)ok('40 WebP individuais distintos e mapeamento por ID');
 const behavior = spawnSync(process.execPath,['tests/player-privacy.mjs'],{encoding:'utf8'});
 if(behavior.status!==0)fail('regressão player/privacidade: '+behavior.stderr);else ok(behavior.stdout.trim());
 const jsCheck = spawnSync(process.execPath, ['--check', 'assets/js/app.js'], { encoding: 'utf8' });

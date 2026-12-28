@@ -22,3 +22,4 @@ jobs:
       - run: npm run validate
       - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - run: python scripts/validate_n3_release.py --require-complete
+      - run: python scripts/validate_visual_v411.py

@@ -52,6 +52,11 @@ try{
    const bad=axe.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.length}));
    results.push({width,state,overflow,bad});
   }
+  await page.locator('.hero-picture img').waitFor();
+  await page.waitForFunction(()=>{const x=document.querySelector('.hero-picture img');return x.complete&&x.naturalWidth>0;});
+  assert.equal(await page.locator('.hero-actions a').count(),1);
+  assert.equal(await page.locator('.hero h1').textContent(),'Pílulas de Reflexão');
+  assert.equal(await page.locator('.track-card img').count(),0);
   await audit('home');
   await page.locator('#biblioteca').scrollIntoViewIfNeeded();await audit('library');
   const first=page.locator('.pill-card [data-open]').first();await first.focus();await page.keyboard.press('Enter');
@@ -67,11 +72,21 @@ try{
  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  await page.goto(base.href);await page.locator('.pill-card').first().waitFor();
  assert.equal(items.length,40);assert.equal(new Set(items.map(i=>i.slug)).size,40);
+ const photoIds=await page.locator('.pill-card .photo-frame').evaluateAll(nodes=>nodes.map(n=>n.dataset.photoId));
+ assert.deepEqual(photoIds,items.map(i=>i.id));
+ const photoSources=await page.locator('.pill-card .pill-photo').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src')));
+ assert.equal(new Set(photoSources).size,40);
+ await page.locator('.pill-card .pill-photo').evaluateAll(nodes=>nodes.forEach(n=>n.loading='eager'));
+ await page.waitForFunction(()=>{const nodes=[...document.querySelectorAll('.pill-card .pill-photo')];return nodes.length===40&&nodes.every(n=>n.complete&&n.naturalWidth>0);},null,{timeout:25000});
+ const recId=await page.locator('#recommendation-card [data-open]').getAttribute('data-open');
+ assert.equal(await page.locator('#recommendation-card .photo-frame').getAttribute('data-photo-id'),recId);
  for(const item of items){
    await page.evaluate(slug=>location.hash='pilula='+encodeURIComponent(slug),item.slug);
    await page.locator('#pill-dialog[open]').waitFor();
    await page.locator('#pill-title').waitFor();
    assert.equal(await page.locator('#pill-title').textContent(),item.title);
+   assert.equal(await page.locator('#dialog-content .photo-frame').getAttribute('data-photo-id'),item.id);
+   await page.waitForFunction(()=>{const x=document.querySelector('#dialog-content .pill-photo');return x&&x.complete&&x.naturalWidth>0;});
    await page.locator('#dialog-close').click();await page.locator('#pill-dialog[open]').waitFor({state:'hidden'});
  }
  const firstAudio=items.find(i=>audio[i.id]?.url);assert(firstAudio,'At least one actual N3 required');
@@ -95,5 +110,5 @@ try{
  console.log('PILULAS_BROWSER_RESULTS '+JSON.stringify(results));
  const violations=results.filter(r=>r.overflow>1||r.bad.length);
  assert.equal(violations.length,0,'Overflow or serious/critical WCAG violations: '+JSON.stringify(violations));
- console.log('PASS: 12 viewport/state combinations, axe, keyboard dialog, all 40 deep links, N3 metadata/speed/seek, explicit local privacy.');
+ console.log('PASS: 12 viewport/state combinations, axe, hero and 40 unique photos, keyboard dialog, all 40 deep links, N3 metadata/speed/seek, explicit local privacy.');
 }finally{await browser?.close();server?.close();}
