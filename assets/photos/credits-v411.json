@@ -385,15 +385,15 @@
     "sha256": "97ea283fbcdcf9980a14774b3edeb0e807e66a66c38de3a6cecd8d372e8ae4c5"
   },
   "pr-036": {
-    "photo_id": 6318394,
-    "source": "https://www.pexels.com/photo/close-up-photo-of-a-person-holding-a-pile-of-rocks-6318394/",
+    "photo_id": 5324975,
+    "source": "https://www.pexels.com/photo/colleagues-discussing-details-of-project-on-meeting-5324975/",
     "license": "https://www.pexels.com/license/",
-    "alt": "Mãos carregam várias pedras sobrepostas.",
+    "alt": "Várias mãos apontam anotações e projetos sobre uma mesa.",
     "filename": "pr-036.webp",
     "width": 720,
     "height": 480,
-    "bytes": 32522,
-    "sha256": "2939c216199c4311a1564c210ce1538552867b61f25d76e82e4df98ca1f81f3a"
+    "bytes": 42750,
+    "sha256": "5810fea12329ddad58414d3ba7372f65a35b58e1ca948f7e30ea60d1ce97c25f"
   },
   "pr-037": {
     "photo_id": 5933736,
