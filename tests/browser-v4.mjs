@@ -2,16 +2,36 @@ import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {spawn} from 'node:child_process';
+import {createServer} from 'node:http';
+import {resolve,extname,sep} from 'node:path';
 const items=JSON.parse(await readFile('data/pilulas.json','utf8')).items;
 const audio=JSON.parse(await readFile('data/audio-v4.json','utf8')).items;
 const explicit=process.argv[2]||process.env.PILULAS_URL;
-const base=new URL(explicit||'http://127.0.0.1:8769/');
-if(!['127.0.0.1','localhost'].includes(base.hostname))throw Error('Execute exclusivamente em servidor local.');
+let base=explicit?new URL(explicit):null;
+if(base&&!['127.0.0.1','localhost'].includes(base.hostname))throw Error('Execute exclusivamente em servidor local.');
 let server;
-if(!explicit){
- server=spawn('python',['-m','http.server','8769','--bind','127.0.0.1'],{stdio:'ignore'});
- for(let i=0;i<30;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,250));}
+// GitHub Pages supports byte ranges; Python's basic fixture does not.
+// Test seek against a loopback fixture with real MP3 and HTTP 206 support.
+const rangeProbe=async()=>{if(!base)return false;try{const r=await fetch(new URL('audio/n3/pr-001.mp3',base),{headers:{Range:'bytes=0-15'}});await r.body?.cancel();return r.status===206;}catch{return false;}};
+if(!(await rangeProbe())){
+ const root=resolve('.');
+ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.webp':'image/webp','.svg':'image/svg+xml','.mp3':'audio/mpeg','.png':'image/png','.jpg':'image/jpeg'};
+ server=createServer(async(req,res)=>{try{
+  const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  const file=resolve(root,'.'+(path.endsWith('/')?path+'index.html':path));
+  if(!file.startsWith(root+sep)){res.writeHead(403);res.end();return;}
+  const body=await readFile(file); const type=types[extname(file)]||'application/octet-stream';
+  const m=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+  if(m){const a=Number(m[1]),b=Math.min(m[2]?Number(m[2]):body.length-1,body.length-1);
+   if(a>=body.length||b<a){res.writeHead(416,{'Content-Range':'bytes */'+body.length});res.end();return;}
+   res.writeHead(206,{'Content-Type':type,'Accept-Ranges':'bytes','Content-Range':`bytes ${a}-${b}/${body.length}`,'Content-Length':b-a+1});
+   res.end(req.method==='HEAD'?undefined:body.subarray(a,b+1));return;
+  }
+  res.writeHead(200,{'Content-Type':type,'Accept-Ranges':'bytes','Content-Length':body.length});res.end(req.method==='HEAD'?undefined:body);
+ }catch{res.writeHead(404);res.end();}});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ base=new URL('http://127.0.0.1:'+server.address().port+'/');
+ assert(await rangeProbe(),'Fixture must serve actual N3 audio using HTTP 206');
 }
 let browser;
 try{
@@ -76,4 +96,4 @@ try{
  const violations=results.filter(r=>r.overflow>1||r.bad.length);
  assert.equal(violations.length,0,'Overflow or serious/critical WCAG violations: '+JSON.stringify(violations));
  console.log('PASS: 12 viewport/state combinations, axe, keyboard dialog, all 40 deep links, N3 metadata/speed/seek, explicit local privacy.');
-}finally{await browser?.close();server?.kill();}
+}finally{await browser?.close();server?.close();}
