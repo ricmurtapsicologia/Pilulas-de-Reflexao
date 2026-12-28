@@ -6,12 +6,19 @@
     items: [],
     tracks: [],
     activeTrack: 'all',
+    audioOnly: false,
     query: '',
     activeItem: null,
-    completed: new Set(readJSON('pr_completed', [])),
-    positions: readJSON('pr_positions', {}),
+    completed: new Set(readArray('pr_practice_completed_v2')),
+    legacyCompleted: new Set(readArray('pr_completed')),
+    listened: new Set(readArray('pr_listened')),
+    rate: safeRate(readJSON('pr_speed',1)),
+    positions: readRecord('pr_positions'),
     currentAudioId: null,
-    saveTick: 0
+    saveTick: 0,
+    pendingAudio: false,
+    hasPlayed: false,
+    opener: null
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -31,24 +38,28 @@
 
   async function init() {
     try {
-      const [catalogResponse, extraResponse, audioResponse] = await Promise.all([
-        fetch('./data/pilulas.json?v=3.0.0', { cache: 'no-store' }),
-        fetch('./data/pilulas-v3-extra.json?v=3.0.0', { cache: 'no-store' }),
-        fetch('./data/audio-v4.json?v=4.0.0', { cache: 'no-store' })
+      const [catalogResponse, extraResponse, audioResponse, transcriptResponse] = await Promise.all([
+        fetch('./data/pilulas.json?v=4.1.0', { cache: 'no-store' }),
+        fetch('./data/pilulas-v3-extra.json?v=4.1.0', { cache: 'no-store' }),
+        fetch('./data/audio-v4.json?v=4.1.0', { cache: 'no-store' }),
+        fetch('./data/transcripts.json?v=4.1.0', {cache:'no-store'}).catch(()=>null)
       ]);
       if (!catalogResponse.ok) throw new Error(`Falha ao carregar catálogo: ${catalogResponse.status}`);
       state.data = await catalogResponse.json();
       const extras = extraResponse.ok ? await extraResponse.json() : { items: {} };
       const audio = audioResponse.ok ? await audioResponse.json() : { items: {} };
+      const transcripts = transcriptResponse?.ok ? await transcriptResponse.json().catch(()=>({items:{}})) : {items:{}};
       state.items = (state.data.items || []).map((item) => {
-        const extra = extras.items?.[item.id] || {};
+        const extra = item.practice && item.takeaway && item.example ? {} : (extras.items?.[item.id] || {});
         const audioV3 = audio.items?.[item.id];
         return {
           ...item,
           ...extra,
           audioUrl: audioV3?.url || item.audioUrl || null,
-          audioVersion: audioV3 ? 'n3' : (item.audioUrl ? 'legado' : null),
-          audioDuration: audioV3?.duration || item.duration
+          audioVersion: (audioV3?.profile?.startsWith('N3') || audioV3?.version?.startsWith('n3')) ? 'n3' : ((audioV3?.url || item.audioUrl) ? 'legado' : null),
+          audioDuration: audioV3?.duration || item.duration,
+          audioDurationSeconds: Number(audioV3?.duration_seconds)||0,
+          audioTranscript: transcripts.items?.[item.id]?.text || null
         };
       });
       state.tracks = state.data.tracks || [];
@@ -83,24 +94,30 @@
 
   function bindEvents() {
     els.search?.addEventListener('input', (event) => {
-      state.query = event.target.value.trim().toLocaleLowerCase('pt-BR');
+      state.query = normalize(event.target.value.trim());
       renderCatalog();
     });
+    $('#audios')?.addEventListener('click',()=>setAudioOnly(!state.audioOnly));
+    $('.footer-shortcuts a[href="#audios"]')?.addEventListener('click',event=>{event.preventDefault();setTrack("all");setAudioOnly(true);$('#biblioteca')?.scrollIntoView({behavior:prefersReducedMotion()?"auto":"smooth"});$('#audios')?.focus({preventScroll:true});});
     $('#dialog-close')?.addEventListener('click', closeDialog);
     els.dialog?.addEventListener('click', (event) => { if (event.target === els.dialog) closeDialog(); });
     els.dialog?.addEventListener('close', () => {
       if (location.hash.startsWith('#pilula=')) history.replaceState(null, '', location.pathname + location.search);
+      state.opener?.focus?.();
     });
     window.addEventListener('hashchange', openFromHash);
     els.playPause?.addEventListener('click', toggleAudio);
     els.back10?.addEventListener('click', () => jumpAudio(-10));
     els.forward10?.addEventListener('click', () => jumpAudio(10));
     els.seek?.addEventListener('input', () => {
-      if (Number.isFinite(els.audio?.duration)) els.audio.currentTime = Number(els.seek.value);
+      if (Number.isFinite(els.audio?.duration) && els.audio.duration>0) els.audio.currentTime=clamp(Number(els.seek.value),0,Math.max(0,els.audio.duration-.2));
     });
-    els.speed?.addEventListener('change', () => { if (els.audio) els.audio.playbackRate = Number(els.speed.value || 1); });
-    els.audio?.addEventListener('play', syncPlayButton);
-    els.audio?.addEventListener('pause', syncPlayButton);
+    if(els.speed) els.speed.value=String(state.rate);
+    els.speed?.addEventListener('change', () => { state.rate=safeRate(Number(els.speed.value)); if (els.audio) els.audio.playbackRate=state.rate; writeJSON('pr_speed',state.rate); });
+    $('#clear-history')?.addEventListener('click', clearHistory);
+    els.audio?.addEventListener('play', () => {state.hasPlayed=true;syncPlayButton();});
+    els.audio?.addEventListener('pause', () => {savePosition();syncPlayButton();});
+    window.addEventListener('pagehide',savePosition);
     els.audio?.addEventListener('loadedmetadata', onMetadata);
     els.audio?.addEventListener('timeupdate', onTimeUpdate);
     els.audio?.addEventListener('ended', onAudioEnded);
@@ -128,7 +145,7 @@
 
   function renderDailyRecommendation() {
     if (!state.items.length) return;
-    const dayIndex = Math.floor(Date.now() / 86400000) % state.items.length;
+    const now=new Date();const dayIndex=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%state.items.length;
     const ordered = [...state.items.slice(dayIndex), ...state.items.slice(0, dayIndex)];
     renderRecommendation(ordered.find((item) => !state.completed.has(item.id)) || ordered[0], 'Para hoje');
   }
@@ -147,7 +164,8 @@
       const done = items.filter((item) => state.completed.has(item.id)).length;
       const article = document.createElement('article');
       article.className = 'track-card';
-      article.innerHTML = `<div><div class="track-meta">${done}/${items.length} experiências concluídas</div><h3>${escapeHTML(track.name)}</h3><p>${escapeHTML(track.description)}</p></div><button type="button" class="ghost-button" data-track="${escapeAttr(track.id)}">Explorar trilha →</button>`;
+      article.innerHTML = `<div><div class="track-meta">${done}/${items.length} práticas concluídas</div><h3>${escapeHTML(track.name)}</h3><p>${escapeHTML(track.description)}</p></div><button type="button" class="ghost-button" data-track="${escapeAttr(track.id)}">Explorar trilha →</button>`;
+      const photo=makePhoto({track:track.id},true);if(photo)article.prepend(photo);
       $('[data-track]', article)?.addEventListener('click', () => { setTrack(track.id); $('#biblioteca')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); });
       els.tracks.appendChild(article);
     });
@@ -165,6 +183,7 @@
     });
   }
 
+  function setAudioOnly(value){state.audioOnly=Boolean(value);$('#audios')?.setAttribute('aria-pressed',String(state.audioOnly));renderCatalog();}
   function setTrack(trackId) {
     state.activeTrack = trackId;
     $$('.filter-button', els.filters).forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.track === trackId)));
@@ -174,8 +193,8 @@
   function getFilteredItems() {
     return state.items.filter((item) => {
       const matchTrack = state.activeTrack === 'all' || item.track === state.activeTrack;
-      const haystack = [item.title, item.shortTitle, item.description, item.skill, item.takeaway, item.example, trackName(item.track)].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR');
-      return matchTrack && (!state.query || haystack.includes(state.query));
+      const haystack = [item.title, item.shortTitle, item.description, item.skill, item.takeaway, item.example, trackName(item.track)].filter(Boolean).join(' ');
+      return matchTrack && (!state.audioOnly || Boolean(item.audioUrl)) && (!state.query || normalize(haystack).includes(state.query));
     });
   }
 
@@ -190,11 +209,12 @@
     items.forEach((item) => {
       const completed = state.completed.has(item.id);
       const article = document.createElement('article'); article.className = 'pill-card';
-      article.innerHTML = `<div class="pill-top"><span class="pill-tag">${escapeHTML(trackName(item.track))}</span><span class="pill-status">${completed ? '<span class="completed-dot"></span>concluída' : escapeHTML(item.duration || '')}</span></div>
+      article.innerHTML = `<div class="pill-top"><span class="pill-tag">${escapeHTML(trackName(item.track))}</span><span class="pill-status">${completed ? '<span class="completed-dot"></span>prática concluída' : escapeHTML(item.audioDuration || item.duration || '')}</span></div>
         <div class="pill-format-row"><span class="format-pill">${item.audioUrl ? 'áudio + leitura' : 'leitura guiada'}</span><span class="format-pill subtle">prática breve</span></div>
         <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.takeaway || item.description)}</p>
         <div class="pill-meta"><span>${escapeHTML(item.skill || '')}</span></div>
         <div class="card-actions"><button class="card-action" type="button" data-open="${escapeAttr(item.id)}">${item.audioUrl ? 'Ouvir, ler e praticar' : 'Ler e praticar'}</button></div>`;
+      const photo=makePhoto(item);if(photo)article.prepend(photo);
       $('[data-open]', article)?.addEventListener('click', () => openItem(item.id));
       els.catalog.appendChild(article);
     });
@@ -202,6 +222,7 @@
 
   function openItem(id) {
     const item = findItem(id); if (!item || !els.dialog) return;
+    if(!els.dialog.open)state.opener=document.activeElement;
     state.activeItem = item;
     const reading = (item.reading || []).map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`).join('');
     const visual = item.visual ? renderVisual(item.visual) : '';
@@ -209,22 +230,36 @@
     const practice = item.practice ? `<section class="practice-box"><div class="box-label">Experimente agora</div><h3>${escapeHTML(item.practice.title)}</h3><div class="practice-steps">${(item.practice.steps || []).map((step) => `<div class="practice-step">${escapeHTML(step)}</div>`).join('')}</div></section>` : '';
     const example = item.example ? `<aside class="example-box"><div class="box-label">Exemplo cotidiano</div><p>${escapeHTML(item.example)}</p></aside>` : '';
     const takeaway = item.takeaway ? `<aside class="takeaway-box"><div class="box-label">Leve com você</div><p>${escapeHTML(item.takeaway)}</p></aside>` : '';
-    const audioButton = item.audioUrl ? `<button class="primary-button" type="button" id="dialog-play">▶ Ouvir áudio</button><p class="audio-note">${item.audioVersion === 'n3' ? 'Narração N3 Natural masterizada.' : 'Áudio original preservado enquanto a nova masterização é validada.'}</p>` : '';
+    const audioButton = item.audioUrl ? `<button class="primary-button" type="button" id="dialog-play">▶ ${Number(state.positions[item.id])>0?'Retomar reflexão':'Ouvir reflexão'}</button>` : '';
+    const transcript=item.audioUrl && typeof item.audioTranscript==="string" && item.audioTranscript.trim() ? '<details class="audio-transcript"><summary>Ler transcrição do áudio</summary>'+item.audioTranscript.split(/\n\s*\n/).filter(Boolean).map(paragraph=>"<p>"+escapeHTML(paragraph)+"</p>").join("")+"</details>" : "";
     const next = relatedItem(item);
-    els.dialogContent.innerHTML = `<div class="section-kicker">${escapeHTML(trackName(item.track))}</div><h2 class="dialog-title">${escapeHTML(item.title)}</h2>
+    els.dialogContent.innerHTML = `<div class="section-kicker">${escapeHTML(trackName(item.track))}</div><h2 class="dialog-title" id="pill-title" tabindex="-1">${escapeHTML(item.title)}</h2>
       <div class="dialog-meta">${escapeHTML(item.audioDuration || item.duration || '')} · ${escapeHTML(item.skill || '')}</div>
-      <p class="dialog-lead">${escapeHTML(item.description)}</p>${audioButton}${takeaway}${visual}
+      <p class="dialog-lead">${escapeHTML(item.description)}</p>${audioButton}${transcript}${takeaway}${visual}
       <section class="reading" aria-labelledby="read-${escapeAttr(item.id)}"><h3 id="read-${escapeAttr(item.id)}">Entenda</h3>${reading}</section>
       ${example}${practice}
       <aside class="reflection-box"><h3>Para refletir</h3><p>${escapeHTML(item.reflection || '')}</p></aside>
-      <div class="dialog-nav"><button class="complete-button ${completed ? 'is-complete' : ''}" id="complete-item" type="button">${completed ? '✓ Concluída' : 'Marcar como concluída'}</button>${next ? `<button class="next-pill" type="button" data-next="${escapeAttr(next.id)}">Próxima relacionada →<br><span>${escapeHTML(next.shortTitle || next.title)}</span></button>` : ''}</div>`;
+      <div class="dialog-nav"><button class="complete-button ${completed ? 'is-complete' : ''}" id="complete-item" type="button">${completed ? '✓ Prática concluída' : 'Marcar prática como concluída'}</button>${next ? `<button class="next-pill" type="button" data-next="${escapeAttr(next.id)}">Próxima relacionada →<br><span>${escapeHTML(next.shortTitle || next.title)}</span></button>` : ''}</div>`;
+    const photo=makePhoto(item);if(photo){const lead=$('.dialog-lead',els.dialogContent);lead?.insertAdjacentElement('afterend',photo);}
     $('#dialog-play', els.dialogContent)?.addEventListener('click', () => playItem(item.id));
     $('#complete-item', els.dialogContent)?.addEventListener('click', () => toggleCompleted(item.id));
     $('[data-next]', els.dialogContent)?.addEventListener('click', () => openItem(next.id));
     if (!els.dialog.open) els.dialog.showModal();
+    $('#pill-title',els.dialogContent)?.focus();
     history.replaceState(null, '', `${location.pathname}${location.search}#pilula=${encodeURIComponent(item.slug)}`);
   }
 
+  function makePhoto(item,trackOnly=false){
+    if(!/^[a-z0-9-]+$/.test(item.track||""))return null;
+    const fallback="./assets/photos/"+item.track+".webp";
+    const supplied=typeof item.photo==="string"?item.photo:typeof item.image==="string"?item.image:"";
+    const individual=!trackOnly&&/^(?:\.\/)?assets\/photos\/[a-z0-9-]+\.webp$/i.test(supplied)?"./"+supplied.replace(/^\.\//,""):null;
+    const img=document.createElement("img");img.className="pill-photo";
+    // Decorative editorial photo: no false claim about an individual's appearance.
+    img.alt="";img.loading="lazy";img.decoding="async";img.width=720;img.height=405;
+    img.addEventListener("error",()=>{if(individual&&img.getAttribute("src")!==fallback){img.removeAttribute("srcset");img.src=fallback;}else if(img.hasAttribute("srcset")){img.removeAttribute("srcset");img.src=fallback;}else img.remove();});
+    img.src=individual||fallback;if(!individual){img.srcset="./assets/photos/"+item.track+"-480.webp 480w, "+fallback+" 960w";img.sizes="(max-width: 760px) 92vw, (max-width: 960px) 45vw, 30vw";}return img;
+  }
   function renderVisual(visual) {
     return `<section class="visual-block" aria-label="Microvisual: ${escapeAttr(visual.title)}"><h3>${escapeHTML(visual.title)}</h3><div class="visual-flow">${(visual.steps || []).map((step) => `<div class="visual-step">${escapeHTML(step)}</div>`).join('')}</div></section>`;
   }
@@ -240,60 +275,82 @@
 
   function toggleCompleted(id) {
     state.completed.has(id) ? state.completed.delete(id) : state.completed.add(id);
-    localStorage.setItem('pr_completed', JSON.stringify([...state.completed]));
+    writeJSON('pr_practice_completed_v2',[...state.completed]);
     renderCatalog(); renderTracks(); updateProgress();
     if (state.activeItem?.id === id) openItem(id);
   }
 
-  function markCompleted(id) {
-    if (state.completed.has(id)) return;
-    state.completed.add(id); localStorage.setItem('pr_completed', JSON.stringify([...state.completed]));
-    renderCatalog(); renderTracks(); updateProgress(); showToast('Pílula concluída.');
+  function clearHistory(){
+    if(!window.confirm("Apagar práticas concluídas, áudios ouvidos e posições salvas somente neste navegador?"))return;
+    state.currentAudioId=null;state.pendingAudio=false;state.hasPlayed=false;
+    els.audio?.pause();els.audio?.removeAttribute("src");els.audio?.load();
+    els.player?.classList.remove("is-visible");
+    state.completed.clear();state.legacyCompleted.clear();state.listened.clear();state.positions={};state.rate=1;if(els.speed)els.speed.value="1";
+    try{["pr_completed","pr_practice_completed_v2","pr_listened","pr_positions","pr_speed"].forEach(key=>localStorage.removeItem(key));}catch{}
+    renderCatalog();renderTracks();updateProgress();showToast("Histórico local apagado.");
   }
 
   function updateProgress() {
     if (!els.progressPanel || !state.items.length) return;
     const done = state.items.filter((item) => state.completed.has(item.id)).length;
     const percentage = Math.round((done / state.items.length) * 100);
-    els.progressPanel.classList.toggle('is-visible', done > 0);
-    if (els.progressLabel) els.progressLabel.textContent = `${done} de ${state.items.length} experiências concluídas`;
+    els.progressPanel.classList.add('is-visible');
+    const heard=state.items.filter(item=>state.listened.has(item.id)).length;
+    if($('#audio-history'))$('#audio-history').textContent=heard+' áudios ouvidos até o fim · práticas concluídas são registradas manualmente.'+(state.legacyCompleted.size?' Histórico anterior preservado: '+state.legacyCompleted.size+' registros sem distinção entre escuta e prática.':'');
+    if (els.progressLabel) els.progressLabel.textContent = `${done} de ${state.items.length} práticas concluídas`;
     if (els.progressBar) { els.progressBar.style.width = `${percentage}%`; els.progressBar.parentElement?.setAttribute('aria-valuenow', String(percentage)); }
   }
 
   function playItem(id) {
-    const item = findItem(id); if (!item?.audioUrl || !els.audio) return;
-    const changed = state.currentAudioId !== item.id;
-    state.currentAudioId = item.id; els.playerTitle.textContent = item.title; els.playerSubtitle.textContent = `${trackName(item.track)} · ${item.audioVersion === 'v3' ? 'áudio V3' : 'áudio preservado'}`; els.player.classList.add('is-visible');
-    if (changed) {
-      els.audio.src = item.audioUrl; els.audio.load();
-      els.audio.addEventListener('loadedmetadata', () => {
-        const saved = Number(state.positions[item.id] || 0);
-        if (saved > 0 && saved < els.audio.duration - 5) els.audio.currentTime = saved;
-        els.audio.play().catch(() => showToast('Toque em reproduzir para iniciar o áudio.'));
-      }, { once: true });
-    } else els.audio.play().catch(() => {});
+    const item=findItem(id);if(!item?.audioUrl||!els.audio)return;
+    const changed=state.currentAudioId!==id;
+    if(changed){savePosition();state.currentAudioId=null;state.hasPlayed=false;els.audio.pause();state.currentAudioId=id;state.pendingAudio=true;els.audio.src=item.audioUrl;els.audio.load();}
+    els.playerTitle.textContent=item.title;
+    els.playerSubtitle.textContent=trackName(item.track)+" · Áudio";
+    els.player.classList.add("is-visible");els.audio.playbackRate=state.rate;
+    if(!changed)els.audio.play().catch(()=>showToast("Toque em reproduzir para iniciar o áudio."));
     closeDialog();
   }
-
-  function toggleAudio() { if (!els.audio?.src) return; els.audio.paused ? els.audio.play().catch(() => {}) : els.audio.pause(); }
-  function jumpAudio(seconds) { if (Number.isFinite(els.audio?.duration)) els.audio.currentTime = clamp(els.audio.currentTime + seconds, 0, els.audio.duration); }
-  function onMetadata() { els.seek.max = String(Math.floor(els.audio.duration || 0)); els.duration.textContent = formatTime(els.audio.duration); }
-  function onTimeUpdate() {
-    els.seek.value = String(Math.floor(els.audio.currentTime || 0)); els.currentTime.textContent = formatTime(els.audio.currentTime); state.saveTick += 1;
-    if (state.currentAudioId && state.saveTick % 5 === 0) { state.positions[state.currentAudioId] = Math.floor(els.audio.currentTime || 0); localStorage.setItem('pr_positions', JSON.stringify(state.positions)); }
+  function toggleAudio(){if(!state.currentAudioId||!els.audio?.src)return;els.audio.paused?els.audio.play().catch(()=>showToast("Não foi possível iniciar o áudio.")):els.audio.pause();}
+  function jumpAudio(seconds){if(Number.isFinite(els.audio?.duration)&&els.audio.duration>0)els.audio.currentTime=clamp(els.audio.currentTime+seconds,0,Math.max(0,els.audio.duration-.2));}
+  function mediaCurrent(){const item=findItem(state.currentAudioId);if(!item?.audioUrl||!els.audio)return false;try{return new URL(item.audioUrl,document.baseURI).href===(els.audio.currentSrc||els.audio.src);}catch{return false;}}
+  function onMetadata(){
+    if(!mediaCurrent())return;
+    els.seek.max=String(Math.floor(els.audio.duration||0));els.duration.textContent=formatTime(els.audio.duration);
+    const saved=Number(state.positions[state.currentAudioId]||0);if(saved>0&&saved<els.audio.duration-1)els.audio.currentTime=saved;
+    els.audio.playbackRate=state.rate;
+    if(state.pendingAudio){state.pendingAudio=false;els.audio.play().catch(()=>showToast("Toque em reproduzir para iniciar o áudio."));}
   }
-  function onAudioEnded() { if (state.currentAudioId) { state.positions[state.currentAudioId] = 0; localStorage.setItem('pr_positions', JSON.stringify(state.positions)); markCompleted(state.currentAudioId); } }
+  function savePosition(){
+    if(!state.hasPlayed||!mediaCurrent()||els.audio.ended||!Number.isFinite(els.audio.currentTime))return;
+    state.positions[state.currentAudioId]=Math.floor(els.audio.currentTime);writeJSON("pr_positions",state.positions);
+  }
+  function onTimeUpdate(){
+    if(!mediaCurrent())return;
+    els.seek.value=String(Math.floor(els.audio.currentTime||0));els.currentTime.textContent=formatTime(els.audio.currentTime);state.saveTick++;
+    if(state.saveTick%5===0)savePosition();
+  }
+  function onAudioEnded(){
+    if(!mediaCurrent())return;
+    const id=state.currentAudioId;state.positions[id]=0;state.listened.add(id);writeJSON("pr_positions",state.positions);writeJSON("pr_listened",[...state.listened]);state.hasPlayed=false;
+    renderCatalog();updateProgress();showToast("Áudio ouvido. Marque a prática como concluída somente se desejar.");
+  }
   function syncPlayButton() { if (!els.playPause) return; const paused = els.audio.paused; els.playPause.textContent = paused ? '▶' : 'Ⅱ'; els.playPause.setAttribute('aria-label', paused ? 'Reproduzir' : 'Pausar'); }
 
   function openFromHash() {
     if (!location.hash.startsWith('#pilula=')) return;
-    const slug = decodeURIComponent(location.hash.slice('#pilula='.length));
+    let slug;try{slug=decodeURIComponent(location.hash.slice('#pilula='.length));}catch{return;}
     const item = state.items.find((candidate) => candidate.slug === slug); if (item) openItem(item.id);
   }
   function findItem(id) { return state.items.find((item) => item.id === id); }
   function trackName(id) { return state.tracks.find((track) => track.id === id)?.name || id || ''; }
   function formatTime(value) { if (!Number.isFinite(value)) return '0:00'; const total = Math.max(0, Math.floor(value)); return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`; }
   function readJSON(key, fallback) { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; } }
+  function readArray(key){const data=readJSON(key,[]);return Array.isArray(data)?data.filter(x=>typeof x==="string"):[];}
+  function readRecord(key){const data=readJSON(key,{});return data&&typeof data==="object"&&!Array.isArray(data)?data:{};}
+  function writeJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
+  function safeRate(value){return [.75,1,1.25,1.5,2].includes(value)?value:1;}
+  function normalize(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR");}
   function showToast(message) { if (!els.toast) return; els.toast.textContent = message; els.toast.classList.add('is-visible'); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => els.toast.classList.remove('is-visible'), 2200); }
   function prefersReducedMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }

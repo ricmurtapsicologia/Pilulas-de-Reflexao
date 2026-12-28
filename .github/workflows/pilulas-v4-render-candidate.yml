@@ -1,0 +1,80 @@
+name: Pílulas v4 — render N3 candidato
+on:
+  push:
+    branches: [deoa/pilulas-v4-editorial]
+    paths:
+      - 'content/audio/roteiros-n3-v4.json'
+      - 'scripts/generate_audio_n3_incremental.py'
+      - '.github/workflows/pilulas-v4-render-candidate.yml'
+permissions:
+  contents: write
+concurrency:
+  group: pilulas-v4-audio-candidate
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.ref == 'refs/heads/deoa/pilulas-v4-editorial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deoa/pilulas-v4-editorial
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalar ferramentas sem API paga
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install edge-tts==7.4.3 pydub==0.25.1
+      - name: Gerar somente MP3 faltantes do candidato
+        id: render
+        run: python -u scripts/generate_audio_n3_incremental.py content/audio/roteiros-n3-v4.json --checkpoints "$RUNNER_TEMP/n3-checkpoints" --system-ca /etc/ssl/certs/ca-certificates.crt
+      - name: Gates técnicos após render
+        if: success()
+        run: |
+          python scripts/validate.py
+          npm run validate
+          python scripts/validate_n3_release.py --require-complete
+      - name: Persistir candidatos e checkpoint, nunca main
+        if: always() && steps.render.outcome != 'skipped'
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/deoa/pilulas-v4-editorial'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/n3 data/audio-v4.json
+          if git diff --cached --quiet; then echo "Sem alterações"; exit 0; fi
+          git commit -m "build: persistir masters N3 candidatos verificados"
+          git push origin HEAD:refs/heads/deoa/pilulas-v4-editorial
+  ui:
+    if: github.ref == 'refs/heads/deoa/pilulas-v4-editorial'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: HTML e regressão de lógica
+        run: |
+          npm run validate
+          npx --yes html-validate@9 index.html
+      - name: Chromium e ferramentas de acessibilidade
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 @axe-core/playwright@4.10.2 lighthouse@12.8.2
+          npx playwright install --with-deps chromium
+      - name: E2E responsivo e Lighthouse
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/pilulas-server.log" 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser-v4.mjs http://127.0.0.1:8765/
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          npx lighthouse http://127.0.0.1:8765/ --only-categories=performance,accessibility,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path="$RUNNER_TEMP/pilulas-lighthouse.json" --quiet
+          node -e 'let j=require(process.env.RUNNER_TEMP+"/pilulas-lighthouse.json"); let r=Object.fromEntries(Object.entries(j.categories).map(([k,v])=>[k,Math.round(v.score*100)])); console.log("Lighthouse",JSON.stringify(r)); if(r.performance<90||r.accessibility<95||r["best-practices"]<95)process.exit(1)'

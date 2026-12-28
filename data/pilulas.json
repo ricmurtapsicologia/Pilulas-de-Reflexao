@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0",
-  "updatedAt": "2026-08-09",
+  "version": "5.0.0",
+  "updatedAt": "2026-12-28",
   "tracks": [
     {
       "id": "pensamentos",
@@ -40,7 +40,9 @@
       "items": [
         "pr-013",
         "pr-003",
-        "pr-004"
+        "pr-004",
+        "pr-031",
+        "pr-032"
       ]
     },
     {
@@ -49,7 +51,9 @@
       "items": [
         "pr-001",
         "pr-004",
-        "pr-005"
+        "pr-005",
+        "pr-021",
+        "pr-023"
       ]
     },
     {
@@ -58,7 +62,9 @@
       "items": [
         "pr-009",
         "pr-010",
-        "pr-019"
+        "pr-019",
+        "pr-035",
+        "pr-036"
       ]
     },
     {
@@ -67,7 +73,9 @@
       "items": [
         "pr-010",
         "pr-012",
-        "pr-018"
+        "pr-018",
+        "pr-026",
+        "pr-029"
       ]
     },
     {
@@ -76,7 +84,8 @@
       "items": [
         "pr-011",
         "pr-010",
-        "pr-012"
+        "pr-012",
+        "pr-022"
       ]
     },
     {
@@ -85,7 +94,9 @@
       "items": [
         "pr-008",
         "pr-015",
-        "pr-014"
+        "pr-014",
+        "pr-025",
+        "pr-039"
       ]
     },
     {
@@ -94,7 +105,9 @@
       "items": [
         "pr-002",
         "pr-001",
-        "pr-005"
+        "pr-005",
+        "pr-033",
+        "pr-030"
       ]
     },
     {
@@ -103,7 +116,9 @@
       "items": [
         "pr-013",
         "pr-014",
-        "pr-017"
+        "pr-017",
+        "pr-040",
+        "pr-032"
       ]
     }
   ],
@@ -133,7 +148,10 @@
           "Emoção",
           "Ação"
         ]
-      }
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/"
+      ]
     },
     {
       "id": "pr-002",
@@ -151,7 +169,10 @@
         "Ao registrar, procure descrever primeiro o que aconteceu de forma observável. Depois anote o pensamento que apareceu, a emoção e o que você fez. Só então explore outras interpretações possíveis."
       ],
       "reflection": "Se você registrasse apenas uma situação de hoje, qual escolheria?",
-      "transcriptStatus": "review"
+      "transcriptStatus": "review",
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/thought-record/"
+      ]
     },
     {
       "id": "pr-003",
@@ -169,7 +190,10 @@
         "Você não precisa concordar com um pensamento para notar que ele apareceu. Também não precisa obedecê-lo. Observe, nomeie e escolha o que merece sua atenção agora."
       ],
       "reflection": "O que muda quando você troca ‘preciso parar de pensar nisso’ por ‘percebo que minha mente voltou a esse assunto’?",
-      "transcriptStatus": "review"
+      "transcriptStatus": "review",
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-004",
@@ -195,7 +219,10 @@
           "Sim: próximo passo",
           "Não: retorno ao presente"
         ]
-      }
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/"
+      ]
     },
     {
       "id": "pr-005",
@@ -212,7 +239,10 @@
         "Buscar informação pode ser útil. Buscar certeza absoluta, muitas vezes, não tem um ponto claro de chegada. Sempre pode existir mais uma pergunta, mais uma checagem ou mais um cenário possível.",
         "Experimente definir qual nível de informação é suficiente para uma decisão razoável. Depois observe o desconforto de não saber tudo sem transformar esse desconforto em nova checagem automática."
       ],
-      "reflection": "Qual decisão sua está esperando uma certeza que talvez não exista?"
+      "reflection": "Qual decisão sua está esperando uma certeza que talvez não exista?",
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-deal-with-change/"
+      ]
     },
     {
       "id": "pr-006",
@@ -227,7 +257,8 @@
       "description": "Entenda como percepção de ameaça, corpo, atenção e interpretação podem se alimentar mutuamente.",
       "reading": [
         "A ansiedade envolve um sistema de proteção. Quando uma ameaça é percebida, o corpo pode aumentar ativação, a atenção fica mais sensível a sinais de perigo e pensamentos de antecipação ganham força.",
-        "O problema não é sentir qualquer ativação. É quando o próprio sinal de ansiedade passa a ser interpretado como prova de que algo terrível está prestes a acontecer. Nomear o ciclo ajuda a criar espaço para uma resposta mais proporcional."
+        "O problema não é sentir qualquer ativação. É quando o próprio sinal de ansiedade passa a ser interpretado como prova de que algo terrível está prestes a acontecer. Nomear o ciclo ajuda a criar espaço para uma resposta mais proporcional.",
+        "Nem todo sinal físico novo ou intenso é ansiedade. Em caso de sintomas preocupantes, procure avaliação de saúde; esta reflexão não é diagnóstico."
       ],
       "reflection": "Quando você fica ansioso, qual sinal do corpo costuma captar primeiro?",
       "visual": {
@@ -238,7 +269,10 @@
           "Atenção ao perigo",
           "Interpretação ameaçadora"
         ]
-      }
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-007",
@@ -255,7 +289,10 @@
         "Nem toda tristeza é um problema a ser resolvido no mesmo instante. Algumas experiências pedem reconhecimento, tempo e cuidado antes de qualquer tentativa de mudança.",
         "Em vez de perguntar apenas ‘como faço isso passar?’, experimente perguntar ‘o que esta emoção está sinalizando?’ e ‘de que tipo de cuidado preciso agora?’. Isso não significa se entregar à tristeza; significa escutá-la com mais precisão."
       ],
-      "reflection": "Se sua tristeza pudesse pedir um cuidado concreto hoje, qual seria?"
+      "reflection": "Se sua tristeza pudesse pedir um cuidado concreto hoje, qual seria?",
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-008",
@@ -272,7 +309,10 @@
         "A explosão raramente é o primeiro sinal. Tensão muscular, aceleração da fala, aumento do volume da voz, pensamentos absolutos ou urgência para responder podem surgir antes.",
         "Aprender a reconhecer esses sinais não elimina o motivo da irritação. Apenas devolve alguns segundos de escolha. Às vezes, adiar uma resposta por poucos minutos é mais eficaz do que tentar vencer uma conversa no auge da ativação."
       ],
-      "reflection": "Qual é o seu sinal mais precoce de que a irritação está aumentando?"
+      "reflection": "Qual é o seu sinal mais precoce de que a irritação está aumentando?",
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-009",
@@ -287,10 +327,14 @@
       "description": "Uma reflexão sobre confiança como algo que também se constrói pela experiência, e não apenas como condição para agir.",
       "reading": [
         "Esperar sentir segurança completa antes de agir pode transformar insegurança em regra. Em muitas situações, confiança aumenta depois que acumulamos experiências de enfrentamento proporcional.",
-        "A pergunta útil não é ‘como deixo de sentir insegurança?’, mas ‘qual passo é possível mesmo com alguma insegurança presente?’."
+        "A pergunta útil não é ‘como deixo de sentir insegurança?’, mas ‘qual passo é possível mesmo com alguma insegurança presente?’.",
+        "Escolha somente situações cotidianas seguras e de baixo risco; não é preciso ignorar limites, perigo real ou desconforto intenso."
       ],
       "reflection": "Qual ação pequena você vem adiando até se sentir totalmente confiante?",
-      "transcriptStatus": "review"
+      "transcriptStatus": "review",
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-010",
@@ -305,10 +349,14 @@
       "description": "Uma releitura comportamental da ideia de agir antes que motivação ou confiança estejam completas.",
       "reading": [
         "Agir não precisa significar fingir quem você é. Pode significar testar um comportamento novo antes de ter certeza de que ele dará certo.",
-        "Escolha uma ação pequena, observável e reversível. Execute-a como experimento. Depois compare o que você previa com o que realmente aconteceu. É assim que experiência pode atualizar crenças."
+        "Escolha uma ação pequena, observável e reversível. Execute-a como experimento. Depois compare o que você previa com o que realmente aconteceu. É assim que experiência pode atualizar crenças.",
+        "Escolha somente situações cotidianas seguras e de baixo risco; não é preciso ignorar limites, perigo real ou desconforto intenso."
       ],
       "reflection": "Qual comportamento você poderia testar como experimento, sem exigir perfeição?",
-      "transcriptStatus": "review"
+      "transcriptStatus": "review",
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/"
+      ]
     },
     {
       "id": "pr-011",
@@ -323,7 +371,8 @@
       "description": "Veja por que evitar pode aliviar agora e, ao mesmo tempo, fortalecer o medo ou a dificuldade depois.",
       "reading": [
         "Evitar costuma funcionar no curto prazo: o desconforto cai. É justamente esse alívio que pode ensinar ao cérebro que a fuga foi necessária para ficar seguro.",
-        "Com o tempo, situações antes toleráveis podem parecer maiores. A alternativa não é se jogar no pior cenário, mas construir aproximações graduais, proporcionais e repetidas."
+        "Com o tempo, situações antes toleráveis podem parecer maiores. A alternativa não é se jogar no pior cenário, mas construir aproximações graduais, proporcionais e repetidas.",
+        "Na prática, escolha apenas um contexto seguro e de baixo risco. A evitação pode ser protetora diante de perigo real; não é necessário se expor a ameaças nem forçar desconforto intenso."
       ],
       "reflection": "Qual situação você evita porque o alívio imediato parece valer mais do que o custo futuro?",
       "visual": {
@@ -334,7 +383,10 @@
           "Alívio imediato",
           "Evitação fica mais provável"
         ]
-      }
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/"
+      ]
     },
     {
       "id": "pr-012",
@@ -349,9 +401,13 @@
       "description": "Reduza uma tarefa grande até encontrar uma ação pequena o suficiente para começar.",
       "reading": [
         "Muitas tarefas parecem impossíveis porque são representadas mentalmente como um bloco único. ‘Fazer o relatório’ pode significar dezenas de decisões diferentes.",
-        "Troque o projeto inteiro pela próxima ação física e observável: abrir o arquivo, escrever três tópicos, separar os documentos. Começar não resolve tudo, mas muda a tarefa de imaginada para concreta."
+        "Troque o projeto inteiro pela próxima ação física e observável: abrir o arquivo, escrever três tópicos, separar os documentos. Começar não resolve tudo, mas muda a tarefa de imaginada para concreta.",
+        "Se a tarefa continua difícil, talvez sejam necessários recursos, descanso, informação ou ajuda — não apenas mais esforço. Observe o que torna o primeiro passo possível."
       ],
-      "reflection": "Qual é a menor ação visível que inicia a tarefa que você está adiando?"
+      "reflection": "Qual é a menor ação visível que inicia a tarefa que você está adiando?",
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/"
+      ]
     },
     {
       "id": "pr-013",
@@ -366,10 +422,14 @@
       "description": "Uma prática guiada breve para orientar a atenção ao momento presente sem obrigação de esvaziar a mente.",
       "reading": [
         "A prática não exige impedir pensamentos. O objetivo é perceber quando a atenção se afasta e experimentar trazê-la de volta, com menos luta.",
-        "Você pode usar respiração, sons ou sensações corporais como pontos de referência. Se a prática aumentar desconforto, interrompa e escolha outra forma de se orientar ao ambiente."
+        "Você pode usar respiração, sons ou sensações corporais como pontos de referência. Se a prática aumentar desconforto, interrompa e escolha outra forma de se orientar ao ambiente.",
+        "Escolha um ponto de apoio confortável. Não há teste a passar nem necessidade de fechar os olhos. Se o foco no corpo for desagradável, observe o ambiente."
       ],
       "reflection": "Qual ponto de referência ajuda você a perceber que está aqui, agora?",
-      "transcriptStatus": "review"
+      "transcriptStatus": "review",
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-014",
@@ -384,9 +444,13 @@
       "description": "Use o ambiente como âncora quando sua atenção estiver excessivamente presa a pensamentos ou sensações internas.",
       "reading": [
         "Aterramento é uma forma de orientar deliberadamente a atenção ao ambiente presente. Observe detalhes concretos: formas, temperaturas, texturas, sons e pontos de contato do corpo.",
-        "Não precisa transformar isso em contagem rígida. O essencial é trocar, por alguns instantes, a atenção abstrata pela informação sensorial que está disponível agora."
+        "Não precisa transformar isso em contagem rígida. O essencial é trocar, por alguns instantes, a atenção abstrata pela informação sensorial que está disponível agora.",
+        "Por exemplo, repare na cor de um objeto próximo e no apoio dos pés. Se sentir desconforto, interrompa; a prática não substitui cuidado profissional quando necessário."
       ],
-      "reflection": "Qual detalhe do ambiente você não tinha percebido até alguns segundos atrás?"
+      "reflection": "Qual detalhe do ambiente você não tinha percebido até alguns segundos atrás?",
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-015",
@@ -401,7 +465,8 @@
       "description": "Crie uma pequena janela de escolha antes de responder automaticamente a um impulso.",
       "reading": [
         "Impulso não é ordem. Ele é informação acompanhada de urgência. Quanto maior a ativação, menor pode parecer o espaço entre sentir vontade e agir.",
-        "Treine uma sequência curta: perceber, nomear, pausar e escolher. A pausa pode durar poucos segundos. O objetivo não é eliminar o impulso, mas impedir que ele decida sozinho."
+        "Treine uma sequência curta: perceber, nomear, pausar e escolher. A pausa pode durar poucos segundos. O objetivo não é eliminar o impulso, mas impedir que ele decida sozinho.",
+        "Em uma conversa cotidiana e segura, escrever antes de responder pode ajudar a recuperar escolha. Uma pausa não exige tolerar desrespeito ou adiar proteção diante de um risco."
       ],
       "reflection": "Em qual situação alguns segundos de pausa fariam diferença para você?",
       "visual": {
@@ -412,7 +477,10 @@
           "Pauso",
           "Escolho"
         ]
-      }
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-016",
@@ -427,10 +495,14 @@
       "description": "Uma reflexão sobre medo de ficar de fora, comparação social e retorno àquilo que realmente merece sua presença.",
       "reading": [
         "Quando vemos recortes selecionados da vida de outras pessoas, podemos compará-los com a experiência completa da nossa própria vida. Essa comparação é estruturalmente desigual.",
-        "Pergunte menos ‘o que estou perdendo?’ e mais ‘o que estou deixando de perceber enquanto acompanho o que os outros fazem?’."
+        "Pergunte menos ‘o que estou perdendo?’ e mais ‘o que estou deixando de perceber enquanto acompanho o que os outros fazem?’.",
+        "A comparação também pode apontar necessidades legítimas, como companhia ou descanso. Em vez de se censurar por sentir falta, explore uma oportunidade ao seu alcance."
       ],
       "reflection": "O que merece mais presença sua do que comparação neste momento?",
-      "transcriptStatus": "review"
+      "transcriptStatus": "review",
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/"
+      ]
     },
     {
       "id": "pr-017",
@@ -445,10 +517,14 @@
       "description": "Use o pêndulo de Schopenhauer como lente para refletir sobre desejo, satisfação, tédio e inquietação sem transformar a ideia em destino.",
       "reading": [
         "A metáfora do pêndulo pode ajudar a perceber como buscamos estímulo quando o vazio incomoda e descanso quando o excesso cansa. Ela é uma lente filosófica, não uma regra sobre como a vida precisa ser.",
-        "Em vez de fugir automaticamente do tédio, experimente observar o que aparece quando não há estímulo imediato. Às vezes surgem necessidades, interesses ou cansaço que estavam sendo encobertos."
+        "Em vez de fugir automaticamente do tédio, experimente observar o que aparece quando não há estímulo imediato. Às vezes surgem necessidades, interesses ou cansaço que estavam sendo encobertos.",
+        "Nem todo tédio significa que algo precisa mudar; também pode ser um intervalo comum. Se a perda de interesse persistir e afetar a rotina, vale procurar apoio profissional."
       ],
       "reflection": "O que costuma aparecer quando você não preenche imediatamente o silêncio ou o tédio?",
-      "transcriptStatus": "review"
+      "transcriptStatus": "review",
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-018",
@@ -463,10 +539,14 @@
       "description": "Uma pausa de fim de domingo para organizar expectativas e entrar na semana com menos sensação de cobrança acumulada.",
       "reading": [
         "Domingo à noite pode concentrar antecipações sobre tudo o que ainda não aconteceu. Organizar a semana ajuda; tentar viver mentalmente todos os dias de uma vez costuma aumentar o peso.",
-        "Escolha apenas o primeiro compromisso relevante de amanhã e uma ação simples de preparação. O restante pode continuar sendo segunda-feira quando segunda-feira chegar."
+        "Escolha apenas o primeiro compromisso relevante de amanhã e uma ação simples de preparação. O restante pode continuar sendo segunda-feira quando segunda-feira chegar.",
+        "Uma lista breve pode guardar tarefas para amanhã e liberar a atenção de hoje. Não é necessário transformar o fim de semana em preparação permanente."
       ],
       "reflection": "O que realmente precisa estar decidido hoje — e o que pode esperar até amanhã?",
-      "transcriptStatus": "review"
+      "transcriptStatus": "review",
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-deal-with-change/"
+      ]
     },
     {
       "id": "pr-019",
@@ -481,7 +561,8 @@
       "description": "Diferencie destinos específicos de direções de vida que podem orientar escolhas repetidas.",
       "reading": [
         "Uma meta pode ser concluída: terminar um curso, correr uma prova, entregar um projeto. Um valor funciona mais como direção: aprender, cuidar, contribuir, criar, manter relações significativas.",
-        "Metas podem servir aos valores, mas não são a mesma coisa. Quando uma meta falha, o valor ainda pode orientar o próximo movimento."
+        "Metas podem servir aos valores, mas não são a mesma coisa. Quando uma meta falha, o valor ainda pode orientar o próximo movimento.",
+        "Um valor não precisa produzir desempenho. Dedicar atenção a uma conversa, por exemplo, pode expressar cuidado sem depender de uma meta concluída."
       ],
       "reflection": "Qual direção você gostaria que aparecesse mais claramente nas suas escolhas desta semana?",
       "visual": {
@@ -492,7 +573,10 @@
           "Meta: marco concreto",
           "Nova escolha"
         ]
-      }
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
     },
     {
       "id": "pr-020",
@@ -507,7 +591,8 @@
       "description": "Observe a diferença entre uma crítica que orienta correção e uma voz interna que transforma erro em identidade.",
       "reading": [
         "Autocrítica pode parecer uma estratégia para evitar acomodação: ‘se eu for duro comigo, vou melhorar’. O problema surge quando a avaliação deixa de ser sobre comportamento e passa a definir a pessoa inteira.",
-        "Responsabilidade e autocompaixão não são opostos. Você pode reconhecer um erro, reparar o que for possível e ainda assim falar consigo de um modo que favoreça aprendizagem em vez de paralisia."
+        "Responsabilidade e autocompaixão não são opostos. Você pode reconhecer um erro, reparar o que for possível e ainda assim falar consigo de um modo que favoreça aprendizagem em vez de paralisia.",
+        "Diante de um erro cotidiano, experimente separar a responsabilidade pela ação do seu valor como pessoa. Corrigir o que é possível pode coexistir com gentileza."
       ],
       "reflection": "Se você mantivesse a responsabilidade, mas retirasse a humilhação, o que diria a si mesmo?",
       "visual": {
@@ -518,7 +603,639 @@
           "Pausa",
           "Responsabilidade + próximo passo"
         ]
-      }
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
+    },
+    {
+      "id": "pr-021",
+      "slug": "catastrofizacao",
+      "title": "Quando a mente prevê o pior",
+      "shortTitle": "Catastrofização",
+      "track": "pensamentos",
+      "skill": "flexibilidade cognitiva",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Uma possibilidade não precisa virar certeza.",
+      "reading": [
+        "Um e-mail sem resposta pode virar, na imaginação, uma sequência de perdas. Antes de qualquer fato novo, o corpo já reage como se o pior desfecho estivesse confirmado.",
+        "Catastrofizar é antecipar resultados ameaçadores e superestimar seu alcance. Nem todo receio é infundado; o objetivo é distinguir o que sabemos, o que tememos e o que podemos preparar.",
+        "Uma resposta de cuidado pode ser investigar o que falta e definir uma ação proporcional. Não é preciso inventar um final feliz."
+      ],
+      "reflection": "O que estou tratando como certo quando ainda é apenas uma possibilidade?",
+      "takeaway": "Previsões não são acontecimentos.",
+      "example": "Uma reunião foi marcada sem pauta. Você teme crítica, mas também pode ser um alinhamento de rotina.",
+      "practice": {
+        "title": "Abra três possibilidades",
+        "steps": [
+          "Descreva a situação sem prever o final.",
+          "Considere um desfecho difícil, um intermediário e um neutro.",
+          "Escolha um preparo razoável para o que já sabe."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/"
+      ]
+    },
+    {
+      "id": "pr-022",
+      "slug": "perfeccionismo",
+      "title": "O custo de precisar acertar tudo",
+      "shortTitle": "Perfeccionismo",
+      "track": "pensamentos",
+      "skill": "flexibilidade de padrões",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Qualidade e cobrança inflexível não são sinônimos.",
+      "reading": [
+        "Você revisa uma mensagem que já está clara. A próxima revisão pouco melhora o texto, mas promete aliviar a inquietação de enviar algo imperfeito.",
+        "Padrões altos podem ser úteis. O problema é quando a autoestima depende quase inteiramente de alcançá-los e a exigência segue mesmo quando cobra tempo, descanso ou oportunidade.",
+        "Para uma tarefa simples e reversível, defina antes o que significa suficiente. Preserve critérios realmente importantes de segurança e qualidade."
+      ],
+      "reflection": "Qual parte da exigência melhora meu trabalho e qual apenas aumenta a cobrança?",
+      "takeaway": "Fazer bem não exige fazer tudo perfeitamente.",
+      "example": "Antes de preparar uma apresentação informal, combine consigo um limite realista para a revisão.",
+      "practice": {
+        "title": "Teste o suficiente",
+        "steps": [
+          "Escolha uma tarefa cotidiana de baixo risco.",
+          "Defina dois critérios de qualidade antes de iniciar.",
+          "Observe o resultado ao concluir quando os critérios forem atendidos."
+        ]
+      },
+      "sources": [
+        "https://www.cci.health.wa.gov.au/resources/looking-after-yourself/perfectionism"
+      ]
+    },
+    {
+      "id": "pr-023",
+      "slug": "crencas-e-interpretacoes",
+      "title": "As lentes pelas quais você se enxerga",
+      "shortTitle": "Crenças e interpretações",
+      "track": "pensamentos",
+      "skill": "reconhecimento de crenças",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Explore regras internas sem tratá-las como verdades definitivas.",
+      "reading": [
+        "Uma falha pequena pode parecer confirmação de uma história antiga: “nunca sou capaz”. A conclusão parece maior do que o acontecimento.",
+        "Crenças são hipóteses amplas sobre nós, os outros e o mundo. Algumas ajudam; outras podem tornar a leitura de experiências atuais demasiado estreita. Não definem uma pessoa inteira.",
+        "Em vez de tentar descobrir uma origem ou mudar tudo de uma vez, experimente notar quando uma regra interna aparece e buscar uma formulação mais flexível."
+      ],
+      "reflection": "Qual regra interna aparece com frequência nas minhas interpretações?",
+      "takeaway": "Uma lente pode influenciar sua leitura sem ser a única possível.",
+      "example": "Uma sugestão de ajuste em um trabalho não significa que a pessoa seja incompetente.",
+      "practice": {
+        "title": "Investigue a regra",
+        "steps": [
+          "Anote uma frase interna que costuma repetir.",
+          "Observe uma exceção ou contexto em que ela não se aplica.",
+          "Escreva uma versão que admita nuances e aprendizagem."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/",
+        "https://www.schematherapysociety.org/Schema-Therapy"
+      ]
+    },
+    {
+      "id": "pr-024",
+      "slug": "culpa-e-vergonha",
+      "title": "Culpa e vergonha não dizem a mesma coisa",
+      "shortTitle": "Culpa e vergonha",
+      "track": "emocoes",
+      "skill": "autocompaixão e responsabilidade",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Reconheça um erro sem reduzir seu valor como pessoa.",
+      "reading": [
+        "Depois de esquecer um compromisso, uma pessoa pode lamentar a ação ou concluir que é uma falha ambulante. A diferença muda a forma de se tratar e de reagir.",
+        "Culpa e vergonha podem se sobrepor. Uma distinção útil é perguntar se o foco está no que fiz ou em uma avaliação total de quem sou. Nenhuma delas prova por si só que houve uma falha moral.",
+        "Quando houver responsabilidade real, repare o que for possível. Quando houver cobrança excessiva, procure compreender o contexto sem negar consequências."
+      ],
+      "reflection": "Qual reparação cabe nesta situação sem humilhação pessoal?",
+      "takeaway": "Responsabilidade pode coexistir com dignidade.",
+      "example": "Esquecer de responder uma mensagem pode pedir um pedido de desculpas, não uma condenação de si.",
+      "practice": {
+        "title": "Separe ação e identidade",
+        "steps": [
+          "Nomeie o acontecimento concreto.",
+          "Identifique o que depende de você reparar.",
+          "Formule uma resposta firme, mas respeitosa, para si."
+        ]
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
+    },
+    {
+      "id": "pr-025",
+      "slug": "frustracao",
+      "title": "Frustração: mudar o plano sem desistir de si",
+      "shortTitle": "Frustração",
+      "track": "emocoes",
+      "skill": "flexibilidade emocional",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Aprenda a reconhecer o que mudou e preservar escolhas.",
+      "reading": [
+        "A semana estava organizada, mas uma notícia muda o combinado. Irritação, decepção e cansaço aparecem mesmo antes de reorganizar os próximos passos.",
+        "Frustração é uma reação possível quando algo importante encontra um obstáculo. Aceitar que o cenário mudou não significa aprovar a situação ou desistir do que importa.",
+        "Separe a intenção que deseja preservar do caminho que já não está disponível. Às vezes existe uma alternativa pequena; às vezes é preciso tempo."
+      ],
+      "reflection": "O que ainda importa, mesmo que o plano tenha mudado?",
+      "takeaway": "Adaptar um caminho não apaga o valor que o motivou.",
+      "example": "Um encontro cancelado não torna a amizade menos importante. Pode haver outro momento ou outra forma de conexão.",
+      "practice": {
+        "title": "Reorganize o possível",
+        "steps": [
+          "Nomeie o que foi frustrado.",
+          "Separe o que está e o que não está sob seu controle.",
+          "Escolha uma adaptação realista ou uma pausa."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-deal-with-change/"
+      ]
+    },
+    {
+      "id": "pr-026",
+      "slug": "luto",
+      "title": "Luto: cada perda tem seu tempo",
+      "shortTitle": "Luto",
+      "track": "emocoes",
+      "skill": "acolhimento da perda",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Uma leitura cuidadosa sobre perdas, vínculo e necessidade de apoio.",
+      "reading": [
+        "Uma fotografia, um cheiro ou uma data pode trazer uma ausência para perto. Também é possível viver dias tranquilos e, mais tarde, sentir saudade novamente.",
+        "O luto é uma resposta possível a perdas significativas e não segue uma sequência obrigatória de etapas. A intensidade e a duração variam conforme o vínculo, o contexto e a rede de apoio.",
+        "Não há dever de esquecer nem obrigação de estar bem em uma data. Se o sofrimento é persistente, intenso ou compromete a vida cotidiana, apoio profissional pode ser importante."
+      ],
+      "reflection": "Que forma de cuidado respeita meu momento, sem exigir um ritmo de recuperação?",
+      "takeaway": "Não existe um calendário obrigatório para sentir e lembrar.",
+      "example": "Alguém pode desejar falar sobre uma pessoa querida em um dia e preferir silêncio no seguinte.",
+      "practice": {
+        "title": "Um cuidado possível",
+        "steps": [
+          "Perceba se precisa de companhia, de pausa ou de outro apoio.",
+          "Escolha um gesto pequeno que respeite sua história.",
+          "Se desejar, converse com alguém de confiança."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/"
+      ]
+    },
+    {
+      "id": "pr-027",
+      "slug": "solidao",
+      "title": "Solidão: quando conexão faz falta",
+      "shortTitle": "Solidão",
+      "track": "emocoes",
+      "skill": "conexão social",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Distinguir estar só de sentir falta de conexão.",
+      "reading": [
+        "Uma agenda cheia não impede que alguém se sinta distante das pessoas. Uma tarde sozinho, por outro lado, pode ser tranquila quando essa solitude é desejada.",
+        "Solidão descreve uma experiência subjetiva de conexão insuficiente; isolamento social diz respeito à falta objetiva de contatos. Não são a mesma coisa e nenhum deles define o valor de uma pessoa.",
+        "Em vez de exigir construir uma rede inteira, explore uma conexão pequena e acessível. Se a solidão estiver causando sofrimento persistente, procure suporte."
+      ],
+      "reflection": "De que tipo de contato estou sentindo falta: escuta, companhia, pertencimento ou ajuda concreta?",
+      "takeaway": "Conexão não se mede apenas pelo número de pessoas ao redor.",
+      "example": "Uma mensagem a alguém com quem você já se sente à vontade pode ser um ponto de partida.",
+      "practice": {
+        "title": "Um contato possível",
+        "steps": [
+          "Nomeie o tipo de conexão que deseja.",
+          "Pense em alguém ou em um espaço seguro e acessível.",
+          "Escolha uma iniciativa pequena, respeitando seus limites."
+        ]
+      },
+      "sources": [
+        "https://www.who.int/news-room/questions-and-answers/item/social-connection"
+      ]
+    },
+    {
+      "id": "pr-028",
+      "slug": "assertividade",
+      "title": "Assertividade: dizer o que importa com respeito",
+      "shortTitle": "Assertividade",
+      "track": "acao",
+      "skill": "comunicação assertiva",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Expressar necessidades sem apagar as do outro.",
+      "reading": [
+        "Um convite para assumir mais uma tarefa chega quando sua agenda já está cheia. Dizer sim pode parecer mais fácil do que explicar um limite.",
+        "Assertividade é uma forma de comunicar posição e necessidades de modo claro, considerando também o outro. Não é imposição, agressividade ou garantia de que o pedido será aceito.",
+        "Em situações seguras, descreva a situação, expresse o que precisa e proponha uma alternativa quando for possível. Diante de violência ou coerção, priorize segurança e apoio especializado."
+      ],
+      "reflection": "Que mensagem breve seria clara e respeitosa para a outra pessoa e para mim?",
+      "takeaway": "Clareza não precisa ser dureza.",
+      "example": "“Não consigo entregar hoje. Posso concluir amanhã” informa a disponibilidade sem desqualificar ninguém.",
+      "practice": {
+        "title": "Uma frase em três partes",
+        "steps": [
+          "Descreva o fato sem acusação.",
+          "Diga o que pode ou precisa fazer.",
+          "Se houver possibilidade, apresente uma alternativa concreta."
+        ]
+      },
+      "sources": [
+        "https://cci.health.wa.gov.au/Resources/Looking-After-Yourself/Assertiveness"
+      ]
+    },
+    {
+      "id": "pr-029",
+      "slug": "motivacao",
+      "title": "Quando a motivação chega depois",
+      "shortTitle": "Motivação",
+      "track": "acao",
+      "skill": "ação orientada por valores",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Nem toda iniciativa precisa começar com disposição.",
+      "reading": [
+        "Há dias em que uma tarefa importante não desperta vontade. Esperar o momento perfeito pode mantê-la apenas como uma intenção distante.",
+        "Motivação varia com descanso, demandas, saúde e contexto. Uma ação pequena e acessível pode criar informação sobre o que é possível, mas não substitui cuidado quando há sofrimento ou exaustão.",
+        "Escolha algo de baixo esforço ligado ao que importa para você. Depois observe se precisa reduzir a tarefa, pausar ou pedir apoio."
+      ],
+      "reflection": "O que faria sentido começar, sem exigir que eu me sinta plenamente disposto?",
+      "takeaway": "A vontade pode mudar; seus limites também merecem atenção.",
+      "example": "Organizar dois documentos é uma maneira concreta de iniciar sem precisar prometer concluir tudo hoje.",
+      "practice": {
+        "title": "Escolha uma ação possível",
+        "steps": [
+          "Nomeie por que a tarefa importa.",
+          "Reduza o primeiro passo a algo seguro e concreto.",
+          "Depois, observe como se sente e decida se continua ou descansa."
+        ]
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
+    },
+    {
+      "id": "pr-030",
+      "slug": "limites-pessoais",
+      "title": "Limites: proteger espaço para o que importa",
+      "shortTitle": "Limites pessoais",
+      "track": "acao",
+      "skill": "autonomia e negociação",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Definir disponibilidade sem transformar cuidado em disponibilidade ilimitada.",
+      "reading": [
+        "Quando toda solicitação vira prioridade, o tempo para descanso e compromissos importantes desaparece. O ressentimento pode informar que algo merece revisão.",
+        "Limites são formas de comunicar o que é possível, seguro e aceitável. Não servem para controlar outras pessoas; orientam nossas escolhas e nossa disponibilidade.",
+        "Em relações seguras, um limite pode ser comunicado com clareza e revisto quando o contexto muda. Se houver medo, violência ou pressão, busque apoio e priorize segurança."
+      ],
+      "reflection": "Qual compromisso ou necessidade importante ficaria mais protegido com um limite realista?",
+      "takeaway": "Um limite é uma orientação sobre sua participação, não uma punição.",
+      "example": "Em vez de responder de imediato, você pode informar que verificará a agenda e retorna até determinado horário.",
+      "practice": {
+        "title": "Observe sua disponibilidade",
+        "steps": [
+          "Nomeie o que você consegue oferecer.",
+          "Identifique o que precisa preservar.",
+          "Formule uma resposta clara, respeitosa e viável."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/"
+      ]
+    },
+    {
+      "id": "pr-031",
+      "slug": "ansiedade-antecipatoria",
+      "title": "Ansiedade antecipatória: a espera pelo que não aconteceu",
+      "shortTitle": "Ansiedade antecipatória",
+      "track": "regulacao",
+      "skill": "manejo da preocupação",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Diferenciar preparação útil de ensaio mental incessante.",
+      "reading": [
+        "Uma conversa acontece amanhã, mas a mente a ensaia hoje, repetindo respostas, objeções e possíveis erros. Às vezes parece que a espera virou o próprio acontecimento.",
+        "Antecipar pode organizar decisões; repetir cenários sem informação nova pode consumir energia. É possível reconhecer a preocupação sem concluir que todos os cenários precisam de resposta agora.",
+        "Defina o que é realmente preparável. Separe uma ação concreta de uma possibilidade que não pode ser resolvida no presente."
+      ],
+      "reflection": "Qual ação de preparação é suficiente para hoje?",
+      "takeaway": "Preparar o possível é diferente de tentar viver o futuro.",
+      "example": "Anotar dois pontos importantes para uma reunião é preparação; revisar cenários a noite inteira não produz necessariamente informação nova.",
+      "practice": {
+        "title": "Prepare e devolva atenção",
+        "steps": [
+          "Anote a preocupação em uma frase.",
+          "Escolha uma preparação concreta e proporcional.",
+          "Depois, retorne a uma atividade que pertence ao presente."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-deal-with-change/",
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
+    },
+    {
+      "id": "pr-032",
+      "slug": "sono-e-mente",
+      "title": "Sono: preparar o descanso sem cobrar o sono",
+      "shortTitle": "Sono e mente",
+      "track": "regulacao",
+      "skill": "hábitos de descanso",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Construir condições para repouso sem transformar dormir em prova de desempenho.",
+      "reading": [
+        "Quanto mais o relógio vira fonte de cobrança, mais difícil pode ser relaxar. Uma noite ruim não precisa definir a seguinte.",
+        "O sono depende de diversos fatores, incluindo rotina, luz, ambiente, saúde e preocupações. Hábitos consistentes podem ajudar, mas não solucionam todas as dificuldades.",
+        "Uma transição tranquila para a noite e horários razoavelmente regulares são experiências possíveis. Se dificuldades persistirem, causarem prejuízo ou envolverem sinais preocupantes, procure avaliação de saúde."
+      ],
+      "reflection": "Qual mudança simples no ambiente ou na rotina favoreceria meu descanso?",
+      "takeaway": "Preparar o descanso não é obrigar-se a dormir.",
+      "example": "Em vez de trabalhar até o instante de deitar, reserve uma pequena janela de desaceleração compatível com sua rotina.",
+      "practice": {
+        "title": "Uma transição para a noite",
+        "steps": [
+          "Escolha um horário realista para começar a desacelerar.",
+          "Organize as pendências de amanhã em uma lista breve.",
+          "Prefira uma atividade tranquila e observe o que funciona para você."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/"
+      ]
+    },
+    {
+      "id": "pr-033",
+      "slug": "sobrecarga",
+      "title": "Sobrecarga: nem tudo precisa caber hoje",
+      "shortTitle": "Sobrecarga",
+      "track": "regulacao",
+      "skill": "gestão de demandas",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Identificar prioridades e reconhecer necessidades de apoio.",
+      "reading": [
+        "Uma semana com compromissos simultâneos pode fazer cada demanda parecer urgente. Até a pausa começa a competir com a lista de tarefas.",
+        "Sobrecarga não é apenas uma dificuldade de organização individual: condições de trabalho, recursos, responsabilidades e saúde também pesam. Reconhecer limites ajuda a escolher o que é possível.",
+        "Separe o realmente necessário, o renegociável e o que pode aguardar. Quando a exigência ultrapassa seus recursos, vale pedir ajuda ou renegociar condições."
+      ],
+      "reflection": "Qual demanda poderia ser reorganizada sem comprometer o que é essencial?",
+      "takeaway": "Menos pressão não significa menos responsabilidade.",
+      "example": "Uma tarefa importante pode ser dividida com outra pessoa ou receber um prazo mais realista.",
+      "practice": {
+        "title": "Três destinos para as demandas",
+        "steps": [
+          "Liste as demandas imediatas.",
+          "Separe em essencial, renegociável e pode esperar.",
+          "Escolha uma conversa, pausa ou ajuste de apoio necessário."
+        ]
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
+    },
+    {
+      "id": "pr-034",
+      "slug": "necessidades-emocionais",
+      "title": "Necessidades emocionais: o que está pedindo cuidado?",
+      "shortTitle": "Necessidades emocionais",
+      "track": "autoconhecimento",
+      "skill": "consciência de necessidades",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Reconhecer necessidades sem impor conclusões sobre sua história.",
+      "reading": [
+        "Um incômodo pode surgir quando falta segurança, reconhecimento, descanso ou espaço para decidir. Nem sempre sua origem está evidente.",
+        "Na terapia do esquema, necessidades emocionais são um modo de compreender a experiência humana. Essa perspectiva pode orientar reflexão, não um diagnóstico nem uma explicação automática sobre a infância.",
+        "Experimente nomear o que gostaria de receber ou oferecer a si hoje. Nem toda necessidade tem solução imediata, mas reconhecê-la pode ajudar a procurar apoio."
+      ],
+      "reflection": "Qual necessidade seria importante reconhecer, mesmo que não possa atendê-la por completo agora?",
+      "takeaway": "Nomear necessidades não exige explicar toda a sua história.",
+      "example": "Depois de uma semana difícil, talvez você esteja precisando de descanso ou de uma conversa acolhedora, e não de outra meta.",
+      "practice": {
+        "title": "Identifique uma necessidade",
+        "steps": [
+          "Descreva uma situação cotidiana sem julgamento.",
+          "Considere se falta apoio, autonomia, repouso ou conexão.",
+          "Escolha um cuidado acessível ou uma conversa segura."
+        ]
+      },
+      "sources": [
+        "https://www.schematherapysociety.org/Schema-Therapy",
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
+    },
+    {
+      "id": "pr-035",
+      "slug": "medo-de-abandono",
+      "title": "Medo de abandono: quando a distância parece ameaça",
+      "shortTitle": "Medo de abandono",
+      "track": "autoconhecimento",
+      "skill": "segurança relacional",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Diferenciar um receio de uma evidência atual sem negar necessidades.",
+      "reading": [
+        "Uma resposta demora e a mente interpreta a distância como perda iminente. A experiência pode ser intensa, mesmo sem confirmação do que de fato aconteceu.",
+        "A terapia do esquema descreve padrões de medo de instabilidade nos vínculos como possibilidades de compreensão. Eles não definem um diagnóstico e não provam que todo receio é infundado.",
+        "Observe o que aconteceu e o significado atribuído. Considere segurança real, reciprocidade e seus limites. Se houver desrespeito ou violência, procure apoio especializado."
+      ],
+      "reflection": "O que é fato agora e o que é uma previsão sobre o vínculo?",
+      "takeaway": "Reconhecer o medo não exige obedecer à primeira conclusão.",
+      "example": "Uma mudança de planos pode ter explicações diferentes; também é legítimo conversar sobre previsibilidade em uma relação segura.",
+      "practice": {
+        "title": "Fato, medo e necessidade",
+        "steps": [
+          "Nomeie o acontecimento observável.",
+          "Distinga o receio que apareceu.",
+          "Identifique uma necessidade ou um caminho de apoio seguro."
+        ]
+      },
+      "sources": [
+        "https://www.schematherapysociety.org/Schema-Therapy",
+        "https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/"
+      ]
+    },
+    {
+      "id": "pr-036",
+      "slug": "busca-de-aprovacao",
+      "title": "Quando agradar ocupa espaço demais",
+      "shortTitle": "Busca de aprovação",
+      "track": "autoconhecimento",
+      "skill": "autonomia e valores",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Reconhecer a diferença entre consideração e dependência da avaliação externa.",
+      "reading": [
+        "Uma escolha aparentemente simples muda depois que você imagina as opiniões de outras pessoas. A preocupação não é apenas social: pode deixar pouco espaço para identificar sua própria preferência.",
+        "Desejar reconhecimento é humano. Quando a avaliação alheia se torna o único critério de valor, decisões podem se afastar de necessidades e valores pessoais. A terapia do esquema oferece uma lente possível para perceber esse padrão.",
+        "Não é preciso ignorar os outros. Experimente incluir suas necessidades e responsabilidades no cálculo de uma decisão pequena."
+      ],
+      "reflection": "Se eu incluísse minha própria preferência nesta decisão, o que mudaria?",
+      "takeaway": "Respeitar o outro não elimina seu direito de ter uma posição.",
+      "example": "Ao escolher um programa de lazer, considere preferências compartilhadas sem apagar completamente a sua.",
+      "practice": {
+        "title": "Inclua a própria voz",
+        "steps": [
+          "Nomeie a expectativa percebida dos outros.",
+          "Identifique uma preferência ou necessidade sua.",
+          "Escolha uma alternativa equilibrada em uma situação segura."
+        ]
+      },
+      "sources": [
+        "https://www.schematherapysociety.org/Schema-Therapy",
+        "https://cci.health.wa.gov.au/Resources/Looking-After-Yourself/Assertiveness"
+      ]
+    },
+    {
+      "id": "pr-037",
+      "slug": "modos-emocionais",
+      "title": "Modos emocionais: estados que não definem você",
+      "shortTitle": "Modos emocionais",
+      "track": "autoconhecimento",
+      "skill": "observação de padrões",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Perceber estados passageiros sem transformar o conceito em rótulo.",
+      "reading": [
+        "Em uma conversa você se sente confiante; em outra, começa a se cobrar e se distancia. Essas mudanças não significam que existam pessoas diferentes dentro de você.",
+        "Na terapia do esquema, modos são uma forma de descrever estados emocionais e respostas que podem ganhar destaque em determinados momentos. É um conceito clínico que não precisa ser aplicado como autodiagnóstico.",
+        "Na vida cotidiana, nomear o estado de forma simples pode ajudar a perceber o que mudou: cobrança, vontade de se proteger, necessidade de apoio. Situações persistentes ou intensas merecem acompanhamento qualificado."
+      ],
+      "reflection": "Qual estado parece mais presente agora, e do que preciso para me cuidar com responsabilidade?",
+      "takeaway": "Um estado emocional não é uma identidade fixa.",
+      "example": "Após uma crítica, alguém pode perceber que ficou defensivo sem concluir que esse estado define sua personalidade.",
+      "practice": {
+        "title": "Observe o momento",
+        "steps": [
+          "Descreva como está se sentindo agora.",
+          "Note a reação que apareceu sem se julgar.",
+          "Considere um cuidado ou resposta coerente com seus valores."
+        ]
+      },
+      "sources": [
+        "https://www.schematherapysociety.org/Schema-Therapy",
+        "https://www.who.int/publications/i/item/9789240003927"
+      ]
+    },
+    {
+      "id": "pr-038",
+      "slug": "dependencia-emocional",
+      "title": "Vínculos: proximidade sem perder autonomia",
+      "shortTitle": "Dependência emocional",
+      "track": "cotidiano",
+      "skill": "autonomia relacional",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Refletir sobre reciprocidade sem confundir necessidade humana de vínculo com patologia.",
+      "reading": [
+        "Há relações em que companhia e segurança são valiosas. Também pode acontecer de uma pessoa deixar interesses, amizades ou escolhas próprias em segundo plano por receio de perder a relação.",
+        "Precisar de apoio não é fraqueza. A qualidade do vínculo envolve reciprocidade, espaço para preferências e respeito à liberdade. “Dependência emocional” é uma expressão ampla, não um diagnóstico por si só.",
+        "Observe como a relação convive com sua autonomia, sem se culpabilizar. Em vínculos coercitivos ou violentos, priorize segurança e procure auxílio especializado."
+      ],
+      "reflection": "Que aspecto da minha vida poderia coexistir melhor com este vínculo, preservando meu espaço?",
+      "takeaway": "Conexão e autonomia podem caminhar juntas.",
+      "example": "Preservar um interesse pessoal pode coexistir com um compromisso afetivo quando há respeito mútuo.",
+      "practice": {
+        "title": "Mapa de espaços",
+        "steps": [
+          "Identifique uma fonte de apoio além do vínculo.",
+          "Nomeie um interesse ou valor pessoal importante.",
+          "Pense em uma escolha cotidiana segura que preserve esse espaço."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/",
+        "https://www.who.int/news-room/questions-and-answers/item/social-connection"
+      ]
+    },
+    {
+      "id": "pr-039",
+      "slug": "conflitos-e-dialogo",
+      "title": "Conflitos: do ataque ao entendimento possível",
+      "shortTitle": "Conflitos e diálogo",
+      "track": "cotidiano",
+      "skill": "comunicação interpessoal",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Refletir sobre desacordo sem tomar toda divergência como ameaça.",
+      "reading": [
+        "Durante uma conversa, uma frase pode ser entendida como ataque e desencadear uma resposta defensiva. Depois, talvez fique claro que havia interpretações diferentes sobre o mesmo acontecimento.",
+        "Desacordos fazem parte das relações. Em contextos seguros, separar fatos, interpretações e necessidades pode tornar o diálogo mais compreensível. Isso não exige aceitar ofensas ou assumir responsabilidade por violência.",
+        "Se a conversa estiver muito tensa, uma pausa combinada pode proteger o diálogo. Diante de ameaça ou abuso, não priorize negociação: procure proteção e apoio."
+      ],
+      "reflection": "Qual questão concreta precisa ser compreendida, em vez de vencer a discussão?",
+      "takeaway": "Compreender não significa concordar com tudo.",
+      "example": "Em vez de discutir intenções, duas pessoas podem nomear um combinado que não foi cumprido e o que precisam reorganizar.",
+      "practice": {
+        "title": "Um desacordo em três partes",
+        "steps": [
+          "Nomeie o ponto de divergência de forma observável.",
+          "Separe sua interpretação daquilo que foi dito.",
+          "Em contexto seguro, identifique uma necessidade ou pedido claro."
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/",
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/"
+      ]
+    },
+    {
+      "id": "pr-040",
+      "slug": "descanso-sem-culpa",
+      "title": "Descansar sem transformar a pausa em dívida",
+      "shortTitle": "Descanso sem culpa",
+      "track": "cotidiano",
+      "skill": "autocuidado e equilíbrio",
+      "duration": "3 min",
+      "format": "texto",
+      "status": "published",
+      "description": "Reconhecer descanso como necessidade, não apenas recompensa por produtividade.",
+      "reading": [
+        "Depois de terminar uma tarefa, alguém se senta para descansar e logo pensa no que ainda não fez. O corpo parou, mas a cobrança continua trabalhando.",
+        "Descanso faz parte da recuperação e do funcionamento cotidiano. Nem toda pausa precisa ser produtiva, merecida por desempenho ou convertida em mais um compromisso. Condições de vida e trabalho também influenciam quanto descanso está disponível.",
+        "Escolha uma pausa viável, sem medir seu sucesso pela ausência completa de culpa. Se a exaustão é persistente, considere procurar apoio e avaliar condições que precisam mudar."
+      ],
+      "reflection": "O que mudaria se a pausa fosse parte da rotina, e não um prêmio reservado ao fim?",
+      "takeaway": "Cuidado não é dívida a pagar com produtividade.",
+      "example": "Um intervalo breve para tomar água ou caminhar tranquilamente pode ser legítimo mesmo antes que a lista esteja vazia.",
+      "practice": {
+        "title": "Reserve uma pausa possível",
+        "steps": [
+          "Reconheça um sinal de cansaço.",
+          "Escolha um intervalo realista e seguro.",
+          "Observe o que sente sem transformar o desconforto em nova obrigação."
+        ]
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/9789240003927",
+        "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/top-tips-to-improve-your-mental-wellbeing/"
+      ]
     }
   ]
 }
