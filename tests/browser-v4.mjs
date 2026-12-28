@@ -19,7 +19,7 @@ try{
  const results=[];
  const origin=base.origin;
  for(const width of [320,390,768,1280]){
-  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'}); const page=await context.newPage();
   const errors=[],external=[];
   page.on('pageerror',e=>errors.push(String(e)));
   await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin){external.push(u.origin);return r.abort()}return r.continue()});
@@ -40,9 +40,9 @@ try{
   await audit('details');
   await page.keyboard.press('Escape');await page.locator('#pill-dialog[open]').waitFor({state:'hidden'});
   assert.equal(external.length,0,'External resource requests must not occur.');assert.deepEqual(errors,[]);
-  await page.close();
+  await context.close();
  }
- const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}); const page=await context.newPage();
  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  await page.goto(base.href);await page.locator('.pill-card').first().waitFor();
  assert.equal(items.length,40);assert.equal(new Set(items.map(i=>i.slug)).size,40);
@@ -69,7 +69,7 @@ try{
  page.once('dialog',d=>d.accept());await page.locator('#clear-history').click();
  assert.equal(await page.evaluate(()=>localStorage.getItem('unrelated-test')),'preserve');
  for(const key of ['pr_completed','pr_practice_completed_v2','pr_positions','pr_listened','pr_speed'])assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null);
- await page.close();
+ await context.close();
  console.log('PILULAS_BROWSER_RESULTS '+JSON.stringify(results));
  const violations=results.filter(r=>r.overflow>1||r.bad.length);
  assert.equal(violations.length,0,'Overflow or serious/critical WCAG violations: '+JSON.stringify(violations));
